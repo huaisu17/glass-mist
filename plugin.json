@@ -1,0 +1,48 @@
+{
+  "name": "glass-mist",
+  "version": "1.0.0",
+  "description": "Four liquid-glass inspired themes for Mira (Cyan Mist, Pearl Glaze, Deep Tide, Aurora Glass) plus Lulu, an original water-droplet desktop pet in the Codex v2 sprite layout. Appearance only, zero permissions.",
+  "author": {
+    "name": "huaisu17"
+  },
+  "homepage": "https://github.com/huaisu17/glass-mist",
+  "repository": "https://github.com/huaisu17/glass-mist",
+  "license": "MIT",
+  "keywords": [
+    "mira-plugin",
+    "theme",
+    "pet",
+    "liquid-glass",
+    "dark",
+    "light"
+  ],
+  "extensions": {
+    "pro.mira": {
+      "apiVersion": 1,
+      "displayName": "Glass Mist",
+      "displayNameZh": "琉光 · 液态玻璃主题与桌宠",
+      "descriptionZh": "灵感来自液态玻璃与动态壁纸的纯外观包：浅色「晴雾 / 琉璃」与深色「玄潮 / 极光」四套高对比主题，覆盖对话气泡、侧栏、代码高亮与 16 色终端；附带原创水滴精灵桌宠「露露」（9 组状态动画与 16 向眼神）。零权限、无脚本、不联网。",
+      "category": "themes",
+      "icon": "pro.mira/icon.png",
+      "cover": "pro.mira/cover.png",
+      "permissions": [],
+      "contributes": {
+        "themes": [
+          "pro.mira/themes/cyan-mist-light.json",
+          "pro.mira/themes/glaze-light.json",
+          "pro.mira/themes/abyss-dark.json",
+          "pro.mira/themes/aurora-dark.json"
+        ],
+        "pets": [
+          {
+            "id": "lulu",
+            "title": "Lulu",
+            "titleZh": "露露",
+            "sheet": "pro.mira/pets/lulu.webp",
+            "sheetVersion": 2
+          }
+        ]
+      }
+    }
+  }
+}
