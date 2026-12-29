@@ -2,7 +2,7 @@
 
 English | [Chinese](README.zh-CN.md)
 
-An appearance-only **animated wallpaper** theme and desktop pet pack for Mira pairing tranquil aurora & misty-valley scenery with translucent liquid-glass aesthetics. Version **1.3.2** keeps **all six animated themes** (two animated WebP scenic wallpaper themes + four GPU `liquid` shader themes with boosted pointer-lit aurora glow on dark variants) alongside **Lumi**, an original **aurora spirit fox** desktop pet crafted to match the starry lake and morning mist environment.
+An appearance-only **animated wallpaper** theme and desktop pet pack for Mira pairing tranquil aurora & misty-valley scenery with translucent liquid-glass aesthetics. Version **1.3.1** keeps **all six animated themes** (two animated WebP scenic wallpaper themes + four GPU `liquid` shader themes) alongside **Lumi**, an original **aurora spirit fox** desktop pet crafted to match the starry lake and morning mist environment.
 
 ![Preview of the Glass Mist live wallpapers and Lumi](pro.mira/cover.png)
 
@@ -13,8 +13,8 @@ An appearance-only **animated wallpaper** theme and desktop pet pack for Mira pa
 | **Glass Mist · Cyan Mist** | Light | GPU `liquid` shader | `ring` | `0.80` |
 | **Glass Mist · Pearl Glaze** | Light | GPU `liquid` shader | `ring` | `0.80` |
 | **Glass Mist · Mist Ripple** | Light | **Animated WebP photo** (`wall-ripple-live.webp`, ~930 KB) | `ring` | `0.68` |
-| **Glass Mist · Deep Tide** | Dark | GPU `liquid` shader (vivid, `speed: 0.72`) | `beam` | `0.58` |
-| **Glass Mist · Aurora Glass** | Dark | GPU `liquid` shader (vivid, `speed: 0.78`) | `beam` | `0.56` |
+| **Glass Mist · Deep Tide** | Dark | GPU `liquid` shader | `beam` | `0.74` |
+| **Glass Mist · Aurora Glass** | Dark | GPU `liquid` shader | `beam` | `0.74` |
 | **Glass Mist · Aurora Drift** | Dark | **Animated WebP photo** (`wall-aurora-live.webp`, ~540 KB) | `beam` | `0.62` |
 
 Every theme covers surfaces, sidebar, header, chat bubbles, buttons, status dots, syntax highlighting, and a 16-color ANSI terminal palette. All core text pairs meet WCAG AA contrast targets (>= 4.5:1), and navigation backgrounds stay opaque so icon/avatar indicator dots remain crisp.
@@ -36,7 +36,7 @@ An original aurora spirit fox with a snow-cream body, emerald-cyan/violet tipped
 
 ## Install
 
-1. Open Mira **Settings -> Plugins**, search for **Glass Mist Live**, and install or update to **1.3.2** (or add the folder locally via **Add manually -> Add from local folder**).
+1. Open Mira **Settings -> Plugins**, search for **Glass Mist Live**, and install or update to **1.3.1** (or add the folder locally via **Add manually -> Add from local folder**).
 2. Open **Settings -> Appearance** to choose a GPU `liquid` theme or one of the two animated WebP photo themes (**Mist Ripple** / **Aurora Drift**).
 3. Toggle **Theme motion** in Appearance settings anytime to switch live wallpapers back to their static frames.
 4. Enable **Lumi** in your desktop pet picker.

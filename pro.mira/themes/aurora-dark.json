@@ -30,8 +30,8 @@
     "--accent-text": "#92e0fa",
     "--accent-fg": "#0b1a24",
     "--accent-dim": "rgba(106, 210, 245, 0.48)",
-    "--brand-glow-a": "rgba(56, 255, 224, 0.92)",
-    "--brand-glow-b": "rgba(138, 92, 255, 0.78)",
+    "--brand-glow-a": "rgba(106, 210, 245, 0.86)",
+    "--brand-glow-b": "rgba(167, 139, 250, 0.64)",
     "--brand-glow-idle": "rgba(106, 210, 245, 0)",
     "--th-panel": "var(--surface-2)",
     "--th-panel-h": "var(--surface-3)",
@@ -39,8 +39,8 @@
     "--th-inset": "#111520",
     "--th-control-bg": "#202638",
     "--th-control-bg-h": "#293147",
-    "--th-sidebar": "rgba(9, 13, 24, 0.50)",
-    "--th-header": "rgba(13, 18, 32, 0.58)",
+    "--th-sidebar": "rgba(13, 17, 28, 0.64)",
+    "--th-header": "rgba(20, 24, 36, 0.72)",
     "--th-modal-bg": "#202638",
     "--th-dropdown": "var(--surface-elev)",
     "--th-primary": "#6ad2f5",
@@ -112,11 +112,11 @@
     "scene": {
       "preset": "liquid",
       "colors": [
-        "#050811",
-        "#38ffe0",
-        "#8354ff"
+        "#0d101b",
+        "#5fd0f5",
+        "#48358a"
       ],
-      "speed": 0.78,
+      "speed": 0.38,
       "still": "assets/still-aurora.webp"
     },
     "run": "beam",
@@ -125,7 +125,7 @@
     "message": "rise",
     "switch": "reveal"
   },
-  "surfaceOpacity": 0.56,
+  "surfaceOpacity": 0.74,
   "images": [
     {
       "area": "window",
