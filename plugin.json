@@ -1,7 +1,7 @@
 {
   "name": "glass-mist",
-  "version": "1.2.0",
-  "description": "Six liquid-glass Mira themes: four live GPU liquid-shader themes plus two seamless animated WebP wallpaper themes (Mist Ripple & Aurora Drift), translucent surfaces, motion glows, welcome Lulu watermark, and Lulu the droplet desktop pet. Appearance only, zero permissions.",
+  "version": "1.3.0",
+  "description": "Six liquid-glass Mira themes (four GPU liquid-shader themes + two animated WebP scenic wallpapers) with Lumi, an original aurora spirit fox desktop pet in the Codex v2 layout. Appearance only, zero permissions.",
   "author": {
     "name": "huaisu17"
   },
@@ -20,8 +20,8 @@
     "pro.mira": {
       "apiVersion": 1,
       "displayName": "Glass Mist",
-      "displayNameZh": "琉光 · 液态玻璃动态壁纸与桌宠",
-      "descriptionZh": "六套液态玻璃灵感纯外观主题：含 4 套 GPU 液态流动主题（晴雾 / 琉璃 / 玄潮 / 极光），以及 2 套无缝循环动态 WebP 壁纸主题（晴雾涟漪 / 极光流影，960×540 12fps + 静帧兜底 + 手机端自动省电）；配套半透明表层、光束/光环、鼠标边缘光、对话微霜纹理、露露水印与水滴桌宠「露露」。零权限、无脚本、不联网。",
+      "displayNameZh": "琉光 · 动态壁纸与岚狐桌宠",
+      "descriptionZh": "六套液态玻璃灵感纯外观主题：保留 4 套 GPU 液态光效主题（晴雾 / 琉璃 / 玄潮 / 极光）与 2 套实拍动态 WebP 壁纸主题（晴雾涟漪 / 极光流影）；全新原创极光灵狐桌宠「岚狐（Lumi）」（9 组状态动画 + 16 向眼神，配套新建对话水印）。零权限、无脚本、不联网。",
       "category": "themes",
       "icon": "pro.mira/icon.png",
       "cover": "pro.mira/cover.png",
@@ -37,10 +37,10 @@
         ],
         "pets": [
           {
-            "id": "lulu",
-            "title": "Lulu",
-            "titleZh": "露露",
-            "sheet": "pro.mira/pets/lulu.webp",
+            "id": "lumi",
+            "title": "Lumi",
+            "titleZh": "岚狐",
+            "sheet": "pro.mira/pets/lumi.webp",
             "sheetVersion": 2
           }
         ]

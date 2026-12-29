@@ -2,9 +2,9 @@
 
 English | [Chinese](README.zh-CN.md)
 
-An appearance-only theme and desktop pet pack for Mira inspired by translucent liquid glass and calm cyan-mist palettes. Version **1.2.0** ships **six** themes — four lightweight GPU `liquid` shader themes plus **two animated WebP scenic wallpaper themes** built from real Unsplash photography (`960 x 540`, `12 fps`, seamless 3s loop, `still` fallback, phone power-save override) — along with **Lulu** the desktop pet.
+An appearance-only theme and desktop pet pack for Mira pairing tranquil aurora & misty-valley scenery with translucent liquid-glass aesthetics. Version **1.3.0** keeps **all six themes** (four GPU `liquid` shader themes + two animated WebP scenic wallpaper themes) and introduces **Lumi**, a brand-new original **aurora spirit fox** desktop pet crafted to match the starry lake and morning mist environment.
 
-![Preview of the Glass Mist palettes and Lulu](pro.mira/cover.png)
+![Preview of the Glass Mist live wallpapers and Lumi](pro.mira/cover.png)
 
 ## What is included
 
@@ -19,25 +19,27 @@ An appearance-only theme and desktop pet pack for Mira inspired by translucent l
 
 Every theme covers surfaces, sidebar, header, chat bubbles, buttons, status dots, syntax highlighting, and a 16-color ANSI terminal palette. All core text pairs meet WCAG AA contrast targets (>= 4.5:1), and navigation backgrounds stay opaque so icon/avatar indicator dots remain crisp.
 
-### Animated WebP wallpapers (new in v1.2.0)
+### Animated WebP wallpapers
 
 - **Aurora Drift (Dark)**: Real starry aurora lake photograph enhanced with breathing cyan-emerald aurora shimmer, twinkling stars, rippling water reflections, and floating light motes.
 - **Mist Ripple (Light)**: Real misty mountain valley photograph softly lifted into an airy frosted-morning tone with drifting valley haze, shimmering river reflections, and delicate light motes.
 - Both follow Mira's v6 animated-image guidelines: **`960 x 540` at ~`12 fps`** (36-frame seamless infinite loop), matching `1600 x 900` **`still`** fallback for reduced motion/hidden windows/non-GPU, and **`mobile.source`** override so phones automatically stay on static frames.
-- Paired with subtle `64 x 64` frosted dot textures (`conversation`), translucent **Lulu** corner watermarks (`welcome`, hidden on phones), `pointer: "light"`, `select: "liquid"`, `message: "rise"`, and `switch: "reveal"`.
+- Paired with subtle `64 x 64` frosted dot textures (`conversation`), translucent **Lumi** corner watermarks (`welcome`, hidden on phones), `pointer: "light"`, `select: "liquid"`, `message: "rise"`, and `switch: "reveal"`.
 
-### Desktop pet: Lulu
+### Desktop pet: Lumi (new in v1.3.0)
 
-- File: `pro.mira/pets/lulu.webp` (`1536 x 2288`, `8 x 11` grid, `sheetVersion: 2`)
+An original aurora spirit fox with a snow-cream body, emerald-cyan/violet tipped ears and curled tail, a glowing forehead star mark, and warm sunrise-peach cheeks — tuned to read crisply against both dark starry aurora skies and bright misty mornings.
+
+- File: `pro.mira/pets/lumi.webp` (`1536 x 2288`, `8 x 11` grid, `sheetVersion: 2`)
 - Animations: `idle` (6), `run right` (8), `run left` (8), `wave` (4), `jump` (5), `failed` (8), `waiting` (6), `working` (6), `checking` (6)
 - Gaze: 16 cursor directions clockwise starting from straight up (rows 9 and 10)
 
 ## Install
 
-1. Open Mira **Settings -> Plugins**, search for **Glass Mist**, and install or update to **1.2.0** (or add the folder locally via **Add manually -> Add from local folder**).
-2. Open **Settings -> Appearance** to pick either a GPU `liquid` theme or one of the two animated WebP photo themes (**Mist Ripple** / **Aurora Drift**).
+1. Open Mira **Settings -> Plugins**, search for **Glass Mist**, and install or update to **1.3.0** (or add the folder locally via **Add manually -> Add from local folder**).
+2. Open **Settings -> Appearance** to choose a GPU `liquid` theme or one of the two animated WebP photo themes (**Mist Ripple** / **Aurora Drift**).
 3. Toggle **Theme motion** in Appearance settings anytime to switch live wallpapers back to their static frames.
-4. Enable **Lulu** in your desktop pet picker.
+4. Enable **Lumi** in your desktop pet picker.
 
 ## Scope and photo credits
 
@@ -45,7 +47,7 @@ Every theme covers surfaces, sidebar, header, chat bubbles, buttons, status dots
 - Base photographs used in the two live-wallpaper themes are sourced from Unsplash under the [Unsplash License](https://unsplash.com/license):
   - Misty mountain valley (`still-ripple-live.webp` / `wall-ripple-live.webp`): photo `1506744038136-46273834b3fb` by **Bailey Zindel** on Unsplash.
   - Starry aurora lake (`still-aurora-live.webp` / `wall-aurora-live.webp`): `images.unsplash.com/photo-1513786704796-b35842f0dca6` (Unsplash License).
-- Theme JSONs, animations, textures, icon, cover, and the **Lulu** sprite sheet are original and released under the [MIT License](LICENSE).
+- Theme JSONs, animations, textures, icon, cover, and the **Lumi** sprite sheet are original and released under the [MIT License](LICENSE).
 
 ## License
 
