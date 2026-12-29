@@ -1,8 +1,8 @@
-# Glass Mist
+# Glass Mist Live
 
 English | [Chinese](README.zh-CN.md)
 
-An appearance-only theme and desktop pet pack for Mira pairing tranquil aurora & misty-valley scenery with translucent liquid-glass aesthetics. Version **1.3.0** keeps **all six themes** (four GPU `liquid` shader themes + two animated WebP scenic wallpaper themes) and introduces **Lumi**, a brand-new original **aurora spirit fox** desktop pet crafted to match the starry lake and morning mist environment.
+An appearance-only **animated wallpaper** theme and desktop pet pack for Mira pairing tranquil aurora & misty-valley scenery with translucent liquid-glass aesthetics. Version **1.3.1** keeps **all six animated themes** (two animated WebP scenic wallpaper themes + four GPU `liquid` shader themes) alongside **Lumi**, an original **aurora spirit fox** desktop pet crafted to match the starry lake and morning mist environment.
 
 ![Preview of the Glass Mist live wallpapers and Lumi](pro.mira/cover.png)
 
@@ -26,7 +26,7 @@ Every theme covers surfaces, sidebar, header, chat bubbles, buttons, status dots
 - Both follow Mira's v6 animated-image guidelines: **`960 x 540` at ~`12 fps`** (36-frame seamless infinite loop), matching `1600 x 900` **`still`** fallback for reduced motion/hidden windows/non-GPU, and **`mobile.source`** override so phones automatically stay on static frames.
 - Paired with subtle `64 x 64` frosted dot textures (`conversation`), translucent **Lumi** corner watermarks (`welcome`, hidden on phones), `pointer: "light"`, `select: "liquid"`, `message: "rise"`, and `switch: "reveal"`.
 
-### Desktop pet: Lumi (new in v1.3.0)
+### Desktop pet: Lumi (new in v1.3.x)
 
 An original aurora spirit fox with a snow-cream body, emerald-cyan/violet tipped ears and curled tail, a glowing forehead star mark, and warm sunrise-peach cheeks — tuned to read crisply against both dark starry aurora skies and bright misty mornings.
 
@@ -36,7 +36,7 @@ An original aurora spirit fox with a snow-cream body, emerald-cyan/violet tipped
 
 ## Install
 
-1. Open Mira **Settings -> Plugins**, search for **Glass Mist**, and install or update to **1.3.0** (or add the folder locally via **Add manually -> Add from local folder**).
+1. Open Mira **Settings -> Plugins**, search for **Glass Mist Live**, and install or update to **1.3.1** (or add the folder locally via **Add manually -> Add from local folder**).
 2. Open **Settings -> Appearance** to choose a GPU `liquid` theme or one of the two animated WebP photo themes (**Mist Ripple** / **Aurora Drift**).
 3. Toggle **Theme motion** in Appearance settings anytime to switch live wallpapers back to their static frames.
 4. Enable **Lumi** in your desktop pet picker.

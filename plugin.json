@@ -1,7 +1,7 @@
 {
   "name": "glass-mist",
-  "version": "1.3.0",
-  "description": "Six liquid-glass Mira themes (four GPU liquid-shader themes + two animated WebP scenic wallpapers) with Lumi, an original aurora spirit fox desktop pet in the Codex v2 layout. Appearance only, zero permissions.",
+  "version": "1.3.1",
+  "description": "Six animated liquid-glass Mira themes (two 12 fps animated WebP scenic wallpapers + four live GPU liquid-shader themes) with Lumi, an aurora spirit fox desktop pet. Appearance only, zero permissions.",
   "author": {
     "name": "huaisu17"
   },
@@ -19,9 +19,9 @@
   "extensions": {
     "pro.mira": {
       "apiVersion": 1,
-      "displayName": "Glass Mist",
-      "displayNameZh": "琉光 · 动态壁纸与岚狐桌宠",
-      "descriptionZh": "六套液态玻璃灵感纯外观主题：保留 4 套 GPU 液态光效主题（晴雾 / 琉璃 / 玄潮 / 极光）与 2 套实拍动态 WebP 壁纸主题（晴雾涟漪 / 极光流影）；全新原创极光灵狐桌宠「岚狐（Lumi）」（9 组状态动画 + 16 向眼神，配套新建对话水印）。零权限、无脚本、不联网。",
+      "displayName": "Glass Mist Live",
+      "displayNameZh": "琉光动影 · 动态壁纸与岚狐",
+      "descriptionZh": "主打动态壁纸的纯外观主题包：含 2 套实拍无缝循环动态 WebP 壁纸（极光流影 / 晴雾涟漪，960×540 12fps + 静帧兜底 + 手机端省电）与 4 套 GPU 液态流动光效主题（晴雾 / 琉璃 / 玄潮 / 极光）；配套原创极光灵狐桌宠「岚狐（Lumi）」（9 组动画 + 16 向眼神）。零权限、无脚本、不联网。",
       "category": "themes",
       "icon": "pro.mira/icon.png",
       "cover": "pro.mira/cover.png",
