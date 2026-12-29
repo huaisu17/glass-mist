@@ -147,19 +147,6 @@
         50,
         50
       ]
-    },
-    {
-      "area": "welcome",
-      "source": "assets/lumi-welcome.png",
-      "size": 18,
-      "position": [
-        96,
-        96
-      ],
-      "opacity": 0.24,
-      "mobile": {
-        "hidden": true
-      }
     }
   ]
 }

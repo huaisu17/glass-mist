@@ -1,7 +1,7 @@
 {
   "name": "glass-mist",
-  "version": "1.4.2",
-  "description": "Six animated liquid-glass Mira themes (two 12 fps animated WebP scenic wallpapers + four GPU liquid-shader themes), Lumi the aurora spirit fox pet, and a zero-permission Wallpaper Studio app to preview custom local images and export Mira v6 theme JSONs.",
+  "version": "1.4.3",
+  "description": "Six animated liquid-glass Mira themes (two 12 fps animated WebP scenic wallpapers + four GPU liquid-shader themes), optional pixel fox pet Ember (from clay-ink), and a zero-permission Wallpaper Studio app to preview custom local images and export Mira v6 theme JSONs.",
   "author": {
     "name": "huaisu17"
   },
@@ -21,7 +21,7 @@
       "apiVersion": 1,
       "displayName": "Glass Mist Studio",
       "displayNameZh": "琉光壁纸工坊",
-      "descriptionZh": "主打动态壁纸的纯外观与调图套装：含 2 套实拍无缝循环动态 WebP 壁纸（极光流影 / 晴雾涟漪）与 4 套 GPU 液态光效主题、原创极光灵狐桌宠「岚狐（Lumi）」，以及零权限纯沙箱「壁纸工坊」——支持拖入本地图片实时预览、调节模糊/透明/叠色/动效、WCAG 对比度自检并一键导出 Mira v6 主题 JSON。无联网、不上传图片、无高风险权限。",
+      "descriptionZh": "主打动态壁纸的纯外观与调图套装：含 2 套实拍无缝循环动态 WebP 壁纸（极光流影 / 晴雾涟漪）与 4 套 GPU 液态光效主题、零权限纯沙箱「壁纸工坊」（拖入本地图片实时预览拟真 Mira 界面并导出 v6 主题 JSON），以及复用自陶墨的像素狐狸桌宠「小柿（Ember）」。无联网、不上传图片、无高风险权限。",
       "category": "themes",
       "icon": "pro.mira/icon.png",
       "cover": "pro.mira/cover.png",
@@ -37,11 +37,11 @@
         ],
         "pets": [
           {
-            "id": "lumi",
-            "title": "Lumi",
-            "titleZh": "岚狐",
-            "sheet": "pro.mira/pets/lumi.webp",
-            "sheetVersion": 2
+            "id": "ember",
+            "title": "Ember",
+            "titleZh": "小柿",
+            "sheet": "pro.mira/pets/ember.webp",
+            "sheetVersion": 1
           }
         ],
         "apps": [
