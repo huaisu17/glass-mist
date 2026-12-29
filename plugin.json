@@ -1,6 +1,6 @@
 {
   "name": "glass-mist",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Six animated liquid-glass Mira themes (two 12 fps animated WebP scenic wallpapers + four GPU liquid-shader themes), Lumi the aurora spirit fox pet, and a zero-permission Wallpaper Studio app to preview custom local images and export Mira v6 theme JSONs.",
   "author": {
     "name": "huaisu17"
@@ -19,8 +19,8 @@
   "extensions": {
     "pro.mira": {
       "apiVersion": 1,
-      "displayName": "Glass Mist Live",
-      "displayNameZh": "琉光动影 · 动态壁纸与岚狐",
+      "displayName": "Glass Mist Studio",
+      "displayNameZh": "琉光壁纸工坊",
       "descriptionZh": "主打动态壁纸的纯外观与调图套装：含 2 套实拍无缝循环动态 WebP 壁纸（极光流影 / 晴雾涟漪）与 4 套 GPU 液态光效主题、原创极光灵狐桌宠「岚狐（Lumi）」，以及零权限纯沙箱「壁纸工坊」——支持拖入本地图片实时预览、调节模糊/透明/叠色/动效、WCAG 对比度自检并一键导出 Mira v6 主题 JSON。无联网、不上传图片、无高风险权限。",
       "category": "themes",
       "icon": "pro.mira/icon.png",
