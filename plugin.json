@@ -1,7 +1,7 @@
 {
   "name": "glass-mist",
-  "version": "1.1.0",
-  "description": "Four liquid-glass inspired Mira themes with live GPU liquid backgrounds, translucent surfaces, beam/ring run glows, pointer lighting, subtle frosted conversation textures, a welcome Lulu watermark, and Lulu the droplet desktop pet. Appearance only, zero permissions.",
+  "version": "1.2.0",
+  "description": "Six liquid-glass Mira themes: four live GPU liquid-shader themes plus two seamless animated WebP wallpaper themes (Mist Ripple & Aurora Drift), translucent surfaces, motion glows, welcome Lulu watermark, and Lulu the droplet desktop pet. Appearance only, zero permissions.",
   "author": {
     "name": "huaisu17"
   },
@@ -20,8 +20,8 @@
     "pro.mira": {
       "apiVersion": 1,
       "displayName": "Glass Mist",
-      "displayNameZh": "琉光 · 液态玻璃动态主题与桌宠",
-      "descriptionZh": "灵感来自液态玻璃与动态壁纸的纯外观包：浅色「晴雾 / 琉璃」与深色「玄潮 / 极光」四套高对比主题，内置 GPU 液态流动背景、半透明毛玻璃感表面、运行光束/光环、鼠标边缘光、液态切换、对话区微霜纹理与新建对话露露水印；附带原创水滴桌宠「露露」（9 组动画 + 16 向眼神）。零权限、无脚本、不联网。",
+      "displayNameZh": "琉光 · 液态玻璃动态壁纸与桌宠",
+      "descriptionZh": "六套液态玻璃灵感纯外观主题：含 4 套 GPU 液态流动主题（晴雾 / 琉璃 / 玄潮 / 极光），以及 2 套无缝循环动态 WebP 壁纸主题（晴雾涟漪 / 极光流影，960×540 12fps + 静帧兜底 + 手机端自动省电）；配套半透明表层、光束/光环、鼠标边缘光、对话微霜纹理、露露水印与水滴桌宠「露露」。零权限、无脚本、不联网。",
       "category": "themes",
       "icon": "pro.mira/icon.png",
       "cover": "pro.mira/cover.png",
@@ -30,8 +30,10 @@
         "themes": [
           "pro.mira/themes/cyan-mist-light.json",
           "pro.mira/themes/glaze-light.json",
+          "pro.mira/themes/ripple-live-light.json",
           "pro.mira/themes/abyss-dark.json",
-          "pro.mira/themes/aurora-dark.json"
+          "pro.mira/themes/aurora-dark.json",
+          "pro.mira/themes/aurora-live-dark.json"
         ],
         "pets": [
           {

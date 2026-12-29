@@ -2,29 +2,29 @@
 
 English | [Chinese](README.zh-CN.md)
 
-An appearance-only theme and desktop pet pack for Mira inspired by translucent liquid glass and calm cyan-mist palettes. Version **1.1.0** enables Mira's native **v6 theme motion and image capabilities**: live GPU `liquid` backgrounds, translucent surfaces, composer run glows (`ring` / `beam`), pointer edge lighting, fluid selection animations, subtle frosted conversation textures, a corner **Lulu** welcome watermark, and **Lulu** the desktop pet.
+An appearance-only theme and desktop pet pack for Mira inspired by translucent liquid glass and calm cyan-mist palettes. Version **1.2.0** ships **six** themes — four lightweight GPU `liquid` shader themes plus **two animated WebP scenic wallpaper themes** built from real Unsplash photography (`960 x 540`, `12 fps`, seamless 3s loop, `still` fallback, phone power-save override) — along with **Lulu** the desktop pet.
 
-![Preview of the four Glass Mist palettes and Lulu](pro.mira/cover.png)
+![Preview of the Glass Mist palettes and Lulu](pro.mira/cover.png)
 
 ## What is included
 
-| Theme | Family | Run glow | Surface opacity | Liquid background |
+| Theme | Family | Background | Run glow | Surface opacity |
 |---|---|---|---|---|
-| **Glass Mist · Cyan Mist** | Light | `ring` | `0.80` | Frosted ice-white & crystalline teal |
-| **Glass Mist · Pearl Glaze** | Light | `ring` | `0.80` | Pearl-lavender & sky-indigo |
-| **Glass Mist · Deep Tide** | Dark | `beam` | `0.74` | Midnight slate-teal & luminous aqua |
-| **Glass Mist · Aurora Glass** | Dark | `beam` | `0.74` | Twilight indigo & cyan-violet aurora |
+| **Glass Mist · Cyan Mist** | Light | GPU `liquid` shader | `ring` | `0.80` |
+| **Glass Mist · Pearl Glaze** | Light | GPU `liquid` shader | `ring` | `0.80` |
+| **Glass Mist · Mist Ripple** | Light | **Animated WebP photo** (`wall-ripple-live.webp`, ~930 KB) | `ring` | `0.68` |
+| **Glass Mist · Deep Tide** | Dark | GPU `liquid` shader | `beam` | `0.74` |
+| **Glass Mist · Aurora Glass** | Dark | GPU `liquid` shader | `beam` | `0.74` |
+| **Glass Mist · Aurora Drift** | Dark | **Animated WebP photo** (`wall-aurora-live.webp`, ~540 KB) | `beam` | `0.62` |
 
 Every theme covers surfaces, sidebar, header, chat bubbles, buttons, status dots, syntax highlighting, and a 16-color ANSI terminal palette. All core text pairs meet WCAG AA contrast targets (>= 4.5:1), and navigation backgrounds stay opaque so icon/avatar indicator dots remain crisp.
 
-### Native v6 motion & image layers
+### Animated WebP wallpapers (new in v1.2.0)
 
-- **`motion.scene`**: Built-in GPU `liquid` satin shader reacting to pointer lighting and speeding up gently while an agent is working, with a matching `1600 x 900` WebP `still` fallback for reduced motion, phones, and non-GPU windows.
-- **`motion` effects**: `run` (`ring` on light themes, `beam` on dark themes), `pointer: "light"`, `select: "liquid"`, `message: "rise"`, and `switch: "reveal"`.
-- **`images`**:
-  - `window`: matching static satin image fallback for older Mira versions that ignore `motion.scene`.
-  - `conversation`: ultra-subtle seamless `64 x 64` frosted dot-grid texture.
-  - `welcome`: translucent **Lulu** watermark tucked into the bottom-right corner of empty new chats (`mobile.hidden: true` so portrait phone layouts stay clean).
+- **Aurora Drift (Dark)**: Real starry aurora lake photograph enhanced with breathing cyan-emerald aurora shimmer, twinkling stars, rippling water reflections, and floating light motes.
+- **Mist Ripple (Light)**: Real misty mountain valley photograph softly lifted into an airy frosted-morning tone with drifting valley haze, shimmering river reflections, and delicate light motes.
+- Both follow Mira's v6 animated-image guidelines: **`960 x 540` at ~`12 fps`** (36-frame seamless infinite loop), matching `1600 x 900` **`still`** fallback for reduced motion/hidden windows/non-GPU, and **`mobile.source`** override so phones automatically stay on static frames.
+- Paired with subtle `64 x 64` frosted dot textures (`conversation`), translucent **Lulu** corner watermarks (`welcome`, hidden on phones), `pointer: "light"`, `select: "liquid"`, `message: "rise"`, and `switch: "reveal"`.
 
 ### Desktop pet: Lulu
 
@@ -34,16 +34,18 @@ Every theme covers surfaces, sidebar, header, chat bubbles, buttons, status dots
 
 ## Install
 
-1. Open Mira **Settings -> Plugins**, search for **Glass Mist**, and install or update to **1.1.0** (or add the folder locally via **Add manually -> Add from local folder**).
-2. Open **Settings -> Appearance** to select a Glass Mist theme (with **Follow system** enabled, you can pair one light and one dark theme).
-3. Toggle **Theme motion** in Appearance settings anytime if you prefer static satin backgrounds.
+1. Open Mira **Settings -> Plugins**, search for **Glass Mist**, and install or update to **1.2.0** (or add the folder locally via **Add manually -> Add from local folder**).
+2. Open **Settings -> Appearance** to pick either a GPU `liquid` theme or one of the two animated WebP photo themes (**Mist Ripple** / **Aurora Drift**).
+3. Toggle **Theme motion** in Appearance settings anytime to switch live wallpapers back to their static frames.
 4. Enable **Lulu** in your desktop pet picker.
 
-## Scope and limitations
+## Scope and photo credits
 
-- Pure appearance data (`themes`, `pets`, and static images) with **zero permissions**, no scripts, no network access, and no token overhead.
-- Uses Mira's built-in theme engine only; does not ship custom shaders, MP4 video backgrounds, or Steam Wallpaper Engine `scene.pkg` loaders.
-- All palettes, artwork, textures, and sprite sheets in this repository are original and unaffiliated with upstream Wallpaper Engine projects or Mira.
+- Pure appearance data (`themes`, `pets`, and static/animated images) with **zero permissions**, no scripts, no network access, and no token overhead.
+- Base photographs used in the two live-wallpaper themes are sourced from Unsplash under the [Unsplash License](https://unsplash.com/license):
+  - Misty mountain valley (`still-ripple-live.webp` / `wall-ripple-live.webp`): photo `1506744038136-46273834b3fb` by **Bailey Zindel** on Unsplash.
+  - Starry aurora lake (`still-aurora-live.webp` / `wall-aurora-live.webp`): `images.unsplash.com/photo-1513786704796-b35842f0dca6` (Unsplash License).
+- Theme JSONs, animations, textures, icon, cover, and the **Lulu** sprite sheet are original and released under the [MIT License](LICENSE).
 
 ## License
 
