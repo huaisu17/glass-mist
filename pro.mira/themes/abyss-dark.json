@@ -30,8 +30,8 @@
     "--accent-text": "#7ae9df",
     "--accent-fg": "#08201e",
     "--accent-dim": "rgba(79, 209, 197, 0.48)",
-    "--brand-glow-a": "rgba(79, 209, 197, 0.85)",
-    "--brand-glow-b": "rgba(103, 220, 231, 0.62)",
+    "--brand-glow-a": "rgba(48, 245, 220, 0.92)",
+    "--brand-glow-b": "rgba(56, 198, 255, 0.74)",
     "--brand-glow-idle": "rgba(79, 209, 197, 0)",
     "--th-panel": "var(--surface-2)",
     "--th-panel-h": "var(--surface-3)",
@@ -39,8 +39,8 @@
     "--th-inset": "#0f181d",
     "--th-control-bg": "#1b2a32",
     "--th-control-bg-h": "#233640",
-    "--th-sidebar": "rgba(11, 20, 25, 0.64)",
-    "--th-header": "rgba(17, 27, 32, 0.72)",
+    "--th-sidebar": "rgba(7, 16, 21, 0.52)",
+    "--th-header": "rgba(12, 22, 28, 0.58)",
     "--th-modal-bg": "#1b2a32",
     "--th-dropdown": "var(--surface-elev)",
     "--th-primary": "#4fd1c5",
@@ -112,11 +112,11 @@
     "scene": {
       "preset": "liquid",
       "colors": [
-        "#0a1318",
-        "#3fd4c7",
-        "#145369"
+        "#040c10",
+        "#30f5dc",
+        "#117a8f"
       ],
-      "speed": 0.36,
+      "speed": 0.72,
       "still": "assets/still-abyss.webp"
     },
     "run": "beam",
@@ -125,7 +125,7 @@
     "message": "rise",
     "switch": "reveal"
   },
-  "surfaceOpacity": 0.74,
+  "surfaceOpacity": 0.58,
   "images": [
     {
       "area": "window",
