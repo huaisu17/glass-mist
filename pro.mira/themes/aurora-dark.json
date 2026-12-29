@@ -30,8 +30,8 @@
     "--accent-text": "#92e0fa",
     "--accent-fg": "#0b1a24",
     "--accent-dim": "rgba(106, 210, 245, 0.48)",
-    "--brand-glow-a": "rgba(106, 210, 245, 0.34)",
-    "--brand-glow-b": "rgba(167, 139, 250, 0.22)",
+    "--brand-glow-a": "rgba(106, 210, 245, 0.86)",
+    "--brand-glow-b": "rgba(167, 139, 250, 0.64)",
     "--brand-glow-idle": "rgba(106, 210, 245, 0)",
     "--th-panel": "var(--surface-2)",
     "--th-panel-h": "var(--surface-3)",
@@ -39,8 +39,8 @@
     "--th-inset": "#111520",
     "--th-control-bg": "#202638",
     "--th-control-bg-h": "#293147",
-    "--th-sidebar": "#0f131d",
-    "--th-header": "rgba(20, 24, 36, 0.88)",
+    "--th-sidebar": "rgba(13, 17, 28, 0.64)",
+    "--th-header": "rgba(20, 24, 36, 0.72)",
     "--th-modal-bg": "#202638",
     "--th-dropdown": "var(--surface-elev)",
     "--th-primary": "#6ad2f5",
@@ -90,7 +90,7 @@
     "--th-action": "#92e0fa",
     "--th-bubble": "#1b2030",
     "--th-on-ink": "#141824",
-    "--th-window": "#0f131d",
+    "--th-window": "transparent",
     "--th-focus": "#6ad2f5",
     "--th-action-fg": "#0b1a24",
     "--th-menu-on": "#283959",
@@ -107,5 +107,59 @@
     "corners": "round",
     "depth": "standard",
     "bubble": "round"
-  }
+  },
+  "motion": {
+    "scene": {
+      "preset": "liquid",
+      "colors": [
+        "#0d101b",
+        "#5fd0f5",
+        "#48358a"
+      ],
+      "speed": 0.38,
+      "still": "assets/still-aurora.webp"
+    },
+    "run": "beam",
+    "pointer": "light",
+    "select": "liquid",
+    "message": "rise",
+    "switch": "reveal"
+  },
+  "surfaceOpacity": 0.74,
+  "images": [
+    {
+      "area": "window",
+      "source": "assets/still-aurora.webp",
+      "size": "cover",
+      "position": [
+        50,
+        50
+      ],
+      "opacity": 0.9
+    },
+    {
+      "area": "conversation",
+      "source": "assets/frost-dots-dark.png",
+      "repeat": true,
+      "size": 6,
+      "opacity": 0.88,
+      "position": [
+        50,
+        50
+      ]
+    },
+    {
+      "area": "welcome",
+      "source": "assets/lulu-welcome.png",
+      "size": 18,
+      "position": [
+        96,
+        96
+      ],
+      "opacity": 0.24,
+      "mobile": {
+        "hidden": true
+      }
+    }
+  ]
 }
