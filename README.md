@@ -2,7 +2,7 @@
 
 English | [Chinese](README.zh-CN.md)
 
-An appearance-only **animated wallpaper** theme and desktop pet pack for Mira pairing tranquil aurora & misty-valley scenery with translucent liquid-glass aesthetics. Version **1.4.1** keeps **all six animated themes** (two animated WebP scenic wallpaper themes + four GPU `liquid` shader themes), **Lumi** the aurora spirit fox desktop pet, and adds a pure-sandbox **Wallpaper Studio** app for previewing custom local images and exporting Mira v6 theme JSONs.
+An appearance-only **animated wallpaper** theme and desktop pet pack for Mira pairing tranquil aurora & misty-valley scenery with translucent liquid-glass aesthetics. Version **1.4.2** keeps **all six animated themes** (two animated WebP scenic wallpaper themes + four GPU `liquid` shader themes), **Lumi** the aurora spirit fox desktop pet, and adds a pure-sandbox **Wallpaper Studio** app for previewing custom local images and exporting Mira v6 theme JSONs.
 
 ![Preview of the Glass Mist live wallpapers and Lumi](pro.mira/cover.png)
 
@@ -30,6 +30,7 @@ Every theme covers surfaces, sidebar, header, chat bubbles, buttons, status dots
 
 Open **Wallpaper Studio** from the Mira sidebar/plugin page (`contributes.apps`, `desktop` and `web`) to build your own custom wallpaper theme without touching code:
 - **Local image preview only**: drag or pick any PNG, JPEG, WebP, or animated WebP — rendered client-side via `FileReader`, never uploaded and never sent over the network.
+- **Live Mira workbench preview**: switch between **Conversation**, **Welcome**, and **Terminal** (with 16-color ANSI palette), toggle **Desktop / Phone** framing (testing `mobile.hidden`), click sidebar sessions, expand preview full-width, and hover to see live `pointer: light` glow plus animated `beam` / `ring` composer borders.
 - **Full Mira v6 controls**: switch between custom image mode and GPU `liquid` mode (3 colors + speed), tune `surfaceOpacity`, `blur`, `opacity`, `brightness`, position `(X, Y)`, overlay tint, corners/depth/bubble style, and native motion toggles (`beam`/`ring`, `pointer: light`, `select: liquid`, `message: rise`, `switch: reveal`).
 - **Live WCAG contrast check & presets**: saves up to 12 presets locally via `space.storage`.
 - **One-click JSON export**: copy or download `<id>.json`, then drop it into `~/.mirasim/themes/` (and place your original image into `~/.mirasim/themes/assets/`). No disk write or high-risk permissions required.
@@ -44,7 +45,7 @@ An original aurora spirit fox with a snow-cream body, emerald-cyan/violet tipped
 
 ## Install
 
-1. Open Mira **Settings -> Plugins**, search for **Glass Mist Studio**, and install or update to **1.4.1** (or add the folder locally via **Add manually -> Add from local folder**).
+1. Open Mira **Settings -> Plugins**, search for **Glass Mist Studio**, and install or update to **1.4.2** (or add the folder locally via **Add manually -> Add from local folder**).
 2. Open **Settings -> Appearance** to choose a GPU `liquid` theme or one of the two animated WebP photo themes (**Mist Ripple** / **Aurora Drift**).
 3. Toggle **Theme motion** in Appearance settings anytime to switch live wallpapers back to their static frames.
 4. Enable **Lumi** in your desktop pet picker.

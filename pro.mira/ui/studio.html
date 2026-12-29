@@ -19,296 +19,349 @@
   }
   * { box-sizing: border-box; }
   html, body {
-    margin: 0;
-    padding: 0;
-    height: 100%;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: var(--font);
-    font-size: 13px;
-    line-height: 1.45;
+    margin: 0; padding: 0; height: 100%;
+    background: var(--bg); color: var(--fg);
+    font-family: var(--font); font-size: 13px; line-height: 1.45;
   }
-  .shell {
-    display: grid;
-    grid-template-rows: auto 1fr;
-    height: 100%;
-    min-height: 100vh;
-  }
+  .shell { display: grid; grid-template-rows: auto 1fr; height: 100%; min-height: 100vh; }
   .topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--line);
-    background: color-mix(in srgb, var(--card) 82%, transparent);
-    backdrop-filter: blur(12px);
-    position: sticky;
-    top: 0;
-    z-index: 10;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 11px 16px; border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--card) 85%, transparent);
+    backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 20;
   }
   .title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .dot-mark {
-    width: 26px; height: 26px; border-radius: 8px;
+    width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
     background: linear-gradient(135deg, #3fd4c7, #6ad2f5 55%, #8354ff);
-    flex-shrink: 0;
     box-shadow: 0 2px 12px rgba(79, 209, 197, 0.35);
   }
   .title { font-weight: 700; font-size: 14px; white-space: nowrap; }
   .subtitle { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .top-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
   .btn {
-    border: 1px solid var(--line);
-    background: var(--card);
-    color: var(--fg);
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 6px 11px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: border-color .15s, background .15s, transform .1s;
-    white-space: nowrap;
+    border: 1px solid var(--line); background: var(--card); color: var(--fg);
+    font-family: inherit; font-size: 12px; font-weight: 600;
+    padding: 5px 10px; border-radius: 8px; cursor: pointer;
+    transition: border-color .15s, background .15s, transform .1s; white-space: nowrap;
   }
   .btn:hover { border-color: color-mix(in srgb, var(--brand) 60%, var(--line)); }
   .btn:active { transform: translateY(1px); }
-  .btn.primary {
-    background: var(--brand);
-    color: var(--brand-fg);
-    border-color: transparent;
-  }
+  .btn.primary { background: var(--brand); color: var(--brand-fg); border-color: transparent; }
   .btn.primary:hover { filter: brightness(1.06); }
   .btn.sm { padding: 4px 8px; font-size: 11.5px; }
-  .main {
-    display: grid;
-    grid-template-columns: 340px 1fr;
-    min-height: 0;
-    overflow: hidden;
-  }
-  @media (max-width: 860px) {
+  .main { display: grid; grid-template-columns: 332px 1fr; min-height: 0; overflow: hidden; }
+  .main.expanded { grid-template-columns: 1fr; }
+  .main.expanded .controls { display: none; }
+  @media (max-width: 900px) {
     .main { grid-template-columns: 1fr; overflow-y: auto; }
     .controls { border-right: none; border-bottom: 1px solid var(--line); overflow: visible; }
   }
   .controls {
-    border-right: 1px solid var(--line);
-    overflow-y: auto;
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    border-right: 1px solid var(--line); overflow-y: auto; padding: 12px;
+    display: flex; flex-direction: column; gap: 10px;
   }
-  .stage {
-    overflow-y: auto;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
+  .stage { overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
   .section {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 11px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
   }
   .sec-title {
-    font-size: 11.5px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 8px;
   }
-  .preset-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 6px;
-  }
+  .preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
   .preset-btn {
-    border: 1px solid var(--line);
-    background: transparent;
-    color: var(--fg);
-    border-radius: 9px;
-    padding: 7px 8px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 12px;
-    font-family: inherit;
-    text-align: left;
+    border: 1px solid var(--line); background: transparent; color: var(--fg);
+    border-radius: 9px; padding: 6px 8px; cursor: pointer;
+    display: flex; align-items: center; gap: 7px; font-size: 11.5px; font-family: inherit; text-align: left;
   }
-  .preset-btn.active {
-    border-color: var(--brand);
-    background: color-mix(in srgb, var(--brand) 14%, transparent);
-  }
-  .swatch {
-    width: 18px; height: 18px; border-radius: 6px; flex-shrink: 0;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-  }
-  .row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
+  .preset-btn.active { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 14%, transparent); }
+  .swatch { width: 17px; height: 17px; border-radius: 5px; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.25); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .row label { font-size: 12px; color: var(--fg); white-space: nowrap; }
-  .val { font-family: var(--mono); font-size: 11px; color: var(--muted); min-width: 44px; text-align: right; }
-  input[type="text"], input[type="number"], select {
-    background: color-mix(in srgb, var(--bg) 70%, var(--card));
-    color: var(--fg);
-    border: 1px solid var(--line);
-    border-radius: 7px;
-    padding: 5px 8px;
-    font-family: inherit;
-    font-size: 12px;
-    outline: none;
-    width: 100%;
+  .val { font-family: var(--mono); font-size: 11px; color: var(--muted); min-width: 40px; text-align: right; }
+  input[type="text"], select {
+    background: color-mix(in srgb, var(--bg) 72%, var(--card));
+    color: var(--fg); border: 1px solid var(--line); border-radius: 7px;
+    padding: 5px 8px; font-family: inherit; font-size: 12px; outline: none; width: 100%;
   }
   input[type="text"]:focus, select:focus { border-color: var(--brand); }
   input[type="range"] { flex: 1; accent-color: var(--brand); }
   input[type="color"] {
-    width: 32px; height: 24px; padding: 1px; border-radius: 6px;
+    width: 30px; height: 22px; padding: 1px; border-radius: 6px;
     border: 1px solid var(--line); background: transparent; cursor: pointer;
   }
   .seg {
-    display: inline-flex;
-    background: color-mix(in srgb, var(--bg) 70%, var(--card));
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 2px;
-    gap: 2px;
+    display: inline-flex; background: color-mix(in srgb, var(--bg) 70%, var(--card));
+    border: 1px solid var(--line); border-radius: 8px; padding: 2px; gap: 2px;
   }
   .seg button {
     border: none; background: transparent; color: var(--muted);
-    font-family: inherit; font-size: 11.5px; font-weight: 600;
-    padding: 4px 9px; border-radius: 6px; cursor: pointer;
+    font-family: inherit; font-size: 11px; font-weight: 600;
+    padding: 4px 8px; border-radius: 6px; cursor: pointer; white-space: nowrap;
   }
   .seg button.active { background: var(--brand); color: var(--brand-fg); }
   .drop {
     border: 1.5px dashed color-mix(in srgb, var(--brand) 48%, var(--line));
-    border-radius: 10px;
-    padding: 12px;
-    text-align: center;
-    cursor: pointer;
+    border-radius: 10px; padding: 11px; text-align: center; cursor: pointer;
     background: color-mix(in srgb, var(--brand) 5%, transparent);
     transition: border-color .15s, background .15s;
   }
   .drop.drag { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 14%, transparent); }
-  .drop small { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
+  .drop small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .colors-3 { display: flex; align-items: center; gap: 7px; }
+  .hint { font-size: 11px; color: var(--muted); margin: 0; }
   .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip {
-    border: 1px solid var(--line);
-    background: color-mix(in srgb, var(--bg) 60%, var(--card));
-    color: var(--muted);
-    border-radius: 999px;
-    padding: 3px 9px;
-    font-size: 11px;
-    font-family: var(--mono);
-    cursor: default;
+    border: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 60%, var(--card));
+    color: var(--muted); border-radius: 999px; padding: 3px 9px;
+    font-size: 11px; font-family: var(--mono);
   }
   .chip.ok { color: #6be2a5; border-color: rgba(107, 226, 165, 0.35); }
   .chip.warn { color: #f6c873; border-color: rgba(246, 200, 115, 0.4); }
-  .preview-frame {
-    position: relative;
-    border-radius: 16px;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    min-height: 330px;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
-    display: grid;
-    grid-template-columns: 52px 150px 1fr;
-  }
-  @media (max-width: 640px) {
-    .preview-frame { grid-template-columns: 1fr; min-height: 290px; }
-    .pv-rail, .pv-side { display: none; }
-  }
-  .pv-bg-layer {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    overflow: hidden;
-  }
-  .pv-bg-img {
-    position: absolute;
-    inset: 0;
-    background-position: 50% 50%;
-    background-size: cover;
-    background-repeat: no-repeat;
-    transform: scale(1.02);
-  }
-  .pv-bg-overlay { position: absolute; inset: 0; }
-  @keyframes liquidDrift {
-    0% { background-position: 0% 45%; }
-    50% { background-position: 100% 55%; }
-    100% { background-position: 0% 45%; }
-  }
-  .pv-rail, .pv-side, .pv-chat { position: relative; z-index: 1; }
-  .pv-rail {
-    display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 0;
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  .pv-rail-dot { width: 26px; height: 26px; border-radius: 8px; opacity: 0.72; }
-  .pv-side {
-    padding: 12px; display: flex; flex-direction: column; gap: 8px;
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  .pv-side-item { padding: 7px 9px; font-size: 11.5px; border-radius: 8px; }
-  .pv-chat { display: flex; flex-direction: column; min-width: 0; }
-  .pv-hdr {
-    padding: 10px 14px; font-weight: 700; font-size: 12.5px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    display: flex; align-items: center; justify-content: space-between;
-  }
-  .pv-body { flex: 1; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-  .pv-bub { max-width: 82%; padding: 9px 12px; font-size: 12px; line-height: 1.45; }
-  .pv-bub.me { align-self: flex-end; }
-  .pv-code {
-    padding: 9px 11px; border-radius: 9px; font-family: var(--mono); font-size: 11px;
-    line-height: 1.5; overflow: hidden;
-  }
-  .pv-input {
-    margin: 0 14px 12px; padding: 8px 11px; border-radius: 10px; font-size: 11.5px;
-    display: flex; align-items: center; justify-content: space-between;
-    border: 1.5px solid transparent;
-  }
-  .pv-welcome {
-    position: absolute; right: 14px; bottom: 54px; font-size: 10px; opacity: 0.4;
-    padding: 4px 8px; border-radius: 999px; border: 1px dashed currentColor;
-  }
-  pre.json-out {
-    margin: 0; padding: 12px; border-radius: 10px;
-    background: color-mix(in srgb, var(--bg) 82%, #000);
-    border: 1px solid var(--line);
-    color: var(--fg); font-family: var(--mono); font-size: 11px;
-    max-height: 220px; overflow: auto; white-space: pre;
-  }
-  .steps { margin: 0; padding-left: 18px; color: var(--muted); font-size: 12px; display: flex; flex-direction: column; gap: 4px; }
-  .steps code { font-family: var(--mono); color: var(--fg); background: color-mix(in srgb, var(--bg) 65%, var(--card)); padding: 1px 5px; border-radius: 4px; }
   .saved-list { display: flex; flex-wrap: wrap; gap: 6px; }
   .saved-pill {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line);
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px;
+    border-radius: 8px; border: 1px solid var(--line);
     background: color-mix(in srgb, var(--bg) 60%, var(--card)); font-size: 11.5px;
   }
   .saved-pill button { border: none; background: transparent; color: var(--fg); cursor: pointer; padding: 0; font: inherit; }
   .saved-pill .del { color: var(--muted); }
+
+  /* Preview toolbar */
+  .pv-toolbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .pv-wrap { display: flex; justify-content: center; width: 100%; }
+
+  /* Realistic Mira Workbench Preview */
+  .mira-win {
+    position: relative;
+    width: 100%;
+    height: 468px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 20px 56px rgba(0, 0, 0, 0.42);
+    display: grid;
+    grid-template-columns: 46px 192px 1fr 38px;
+    transition: width .22s ease, height .22s ease, border-radius .2s ease;
+    user-select: none;
+  }
+  .main.expanded .mira-win { height: 610px; }
+  .mira-win.phone {
+    width: 312px;
+    height: 560px;
+    border-radius: 28px;
+    border-width: 6px;
+    border-color: #1c222d;
+    grid-template-columns: 1fr;
+  }
+  .mira-win.phone .m-rail,
+  .mira-win.phone .m-side,
+  .mira-win.phone .m-tools,
+  .mira-win.phone .m-win-dots { display: none !important; }
+  @media (max-width: 720px) {
+    .mira-win { grid-template-columns: 42px 1fr 34px; }
+    .m-side { display: none !important; }
+  }
+  .m-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .m-bg-img {
+    position: absolute; inset: 0;
+    background-position: 50% 50%; background-size: cover; background-repeat: no-repeat;
+  }
+  .m-bg-ov { position: absolute; inset: 0; }
+  .m-ptr-glow {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    opacity: 0; transition: opacity .22s ease;
+  }
+  .mira-win.ptr-on:hover .m-ptr-glow { opacity: 1; }
+  @keyframes liquidDrift {
+    0% { background-position: 0% 42%; }
+    50% { background-position: 100% 58%; }
+    100% { background-position: 0% 42%; }
+  }
+  @keyframes beamPulse {
+    0% { box-shadow: -6px -4px 16px var(--pv-glow-a), 6px 4px 16px var(--pv-glow-b), 0 0 0 1.5px var(--pv-accent); }
+    50% { box-shadow: 6px -4px 18px var(--pv-glow-b), -6px 4px 18px var(--pv-glow-a), 0 0 0 1.5px var(--pv-accent); }
+    100% { box-shadow: -6px -4px 16px var(--pv-glow-a), 6px 4px 16px var(--pv-glow-b), 0 0 0 1.5px var(--pv-accent); }
+  }
+  @keyframes ringPulse {
+    0%, 100% { box-shadow: 0 0 0 2px var(--pv-glow-a), 0 0 14px var(--pv-glow-b); }
+    50% { box-shadow: 0 0 0 3px var(--pv-glow-b), 0 0 20px var(--pv-glow-a); }
+  }
+  @keyframes msgRise {
+    from { opacity: 0.4; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .m-rail, .m-side, .m-main, .m-tools { position: relative; z-index: 1; min-height: 0; }
+
+  /* Left Icon Rail */
+  .m-rail {
+    display: flex; flex-direction: column; align-items: center; padding: 10px 0; gap: 6px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .m-space-icon {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: linear-gradient(135deg, #3fd4c7, #6ad2f5 60%, #7d62ff);
+    display: grid; place-items: center; font-weight: 800; font-size: 12px; color: #071b24;
+    margin-bottom: 4px;
+  }
+  .m-nav-btn {
+    position: relative; width: 32px; height: 32px; border-radius: 9px;
+    display: grid; place-items: center; cursor: pointer; border: none; background: transparent;
+    color: inherit; opacity: 0.72; transition: opacity .15s, background .15s;
+  }
+  .m-nav-btn:hover { opacity: 1; }
+  .m-nav-btn.active { opacity: 1; }
+  .m-nav-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .m-badge {
+    position: absolute; top: 2px; right: 2px; min-width: 14px; height: 14px;
+    border-radius: 999px; font-size: 9px; font-weight: 700;
+    display: grid; place-items: center; padding: 0 3px;
+  }
+  .m-spacer { flex: 1; }
+  .m-avatar {
+    position: relative; width: 26px; height: 26px; border-radius: 999px;
+    background: linear-gradient(135deg, #74e0d8, #6382f7);
+    display: grid; place-items: center; font-size: 10px; font-weight: 700; color: #081822;
+  }
+  .m-avatar::after {
+    content: ""; position: absolute; right: -1px; bottom: -1px;
+    width: 9px; height: 9px; border-radius: 999px; background: #3dd68c;
+    border: 2px solid var(--pv-nav-bg, #0b0e17);
+  }
+
+  /* Sidebar */
+  .m-side {
+    display: flex; flex-direction: column; padding: 10px 8px; gap: 8px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(8px);
+  }
+  .m-side-top { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
+  .m-side-title { font-size: 12px; font-weight: 700; }
+  .m-search {
+    display: flex; align-items: center; gap: 6px; padding: 5px 8px;
+    border-radius: 7px; font-size: 11px; opacity: 0.85;
+  }
+  .m-sec-lbl { font-size: 9.5px; font-weight: 700; letter-spacing: 0.05em; opacity: 0.56; padding: 2px 6px 0; text-transform: uppercase; }
+  .m-sess {
+    display: flex; flex-direction: column; gap: 2px; padding: 7px 8px;
+    border-radius: 8px; cursor: pointer; transition: background .15s;
+  }
+  .m-sess-top { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; }
+  .m-sess-meta { font-size: 10px; opacity: 0.62; padding-left: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m-dot { width: 7px; height: 7px; border-radius: 999px; flex-shrink: 0; }
+
+  /* Main Pane */
+  .m-main { display: flex; flex-direction: column; min-width: 0; }
+  .m-hdr {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px); flex-shrink: 0;
+  }
+  .m-hdr-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .m-win-dots { display: flex; gap: 5px; margin-right: 2px; }
+  .m-win-dots span { width: 9px; height: 9px; border-radius: 999px; }
+  .m-hdr-title { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m-agent-pill { font-size: 10px; padding: 1px 7px; border-radius: 999px; font-weight: 600; opacity: 0.9; white-space: nowrap; }
+  .m-tabs { display: inline-flex; gap: 2px; padding: 2px; border-radius: 7px; }
+  .m-tab {
+    border: none; background: transparent; color: inherit; font-family: inherit;
+    font-size: 10.5px; font-weight: 600; padding: 3px 7px; border-radius: 5px; cursor: pointer; opacity: 0.7;
+  }
+  .m-tab.active { opacity: 1; }
+
+  /* Content Areas */
+  .m-body {
+    flex: 1; padding: 12px 14px; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 9px; min-height: 0; position: relative;
+  }
+  .m-conv-tex {
+    position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: 0.35;
+    background-image: radial-gradient(rgba(160, 225, 225, 0.38) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  .m-body > :not(.m-conv-tex) { position: relative; z-index: 1; }
+  .m-msg { display: flex; flex-direction: column; gap: 3px; max-width: 86%; animation: msgRise .22s ease; }
+  .m-msg.me { align-self: flex-end; align-items: flex-end; }
+  .m-msg-role { font-size: 9.5px; opacity: 0.6; padding: 0 4px; display: flex; align-items: center; gap: 5px; }
+  .m-bub { padding: 8px 11px; font-size: 11.5px; line-height: 1.5; border: 1px solid rgba(255,255,255,0.08); }
+  .m-code {
+    margin-top: 6px; padding: 8px 10px; border-radius: 8px;
+    font-family: var(--mono); font-size: 10.5px; line-height: 1.55;
+    border: 1px solid rgba(255,255,255,0.09); overflow-x: auto; white-space: pre;
+  }
+  .m-status-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+  .m-st-pill { font-size: 10px; padding: 2px 7px; border-radius: 999px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+
+  /* Welcome Empty State */
+  .m-welcome-view {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px; padding: 20px; text-align: center;
+  }
+  .m-welcome-logo {
+    width: 44px; height: 44px; border-radius: 14px;
+    background: linear-gradient(135deg, #3fd4c7, #6ad2f5 55%, #8354ff);
+    display: grid; place-items: center; font-weight: 800; font-size: 18px; color: #071b24;
+    box-shadow: 0 6px 24px rgba(79, 209, 197, 0.35);
+  }
+  .m-welcome-starters { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 380px; }
+  .m-starter { font-size: 10.5px; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); }
+  .m-welcome-wm {
+    position: absolute; right: 16px; bottom: 12px; pointer-events: none;
+    font-size: 10px; padding: 4px 8px; border-radius: 8px; opacity: 0.45; border: 1px dashed currentColor;
+  }
+
+  /* Terminal View */
+  .m-term {
+    flex: 1; padding: 12px 14px; font-family: var(--mono); font-size: 11px; line-height: 1.65;
+    display: flex; flex-direction: column; gap: 2px; overflow: auto;
+  }
+  .m-ansi-bar { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-top: auto; padding-top: 10px; }
+  .m-ansi-sw { height: 14px; border-radius: 4px; }
+
+  /* Composer */
+  .m-composer-wrap { padding: 0 12px 11px; flex-shrink: 0; }
+  .m-composer {
+    border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px;
+    border: 1.5px solid rgba(255,255,255,0.14); backdrop-filter: blur(10px);
+    transition: box-shadow .2s, border-color .2s;
+  }
+  .m-composer.beam { animation: beamPulse 2.8s ease-in-out infinite; }
+  .m-composer.ring { animation: ringPulse 2.6s ease-in-out infinite; }
+  .m-comp-ph { font-size: 11.5px; opacity: 0.65; }
+  .m-comp-bar { display: flex; align-items: center; justify-content: space-between; font-size: 10px; }
+  .m-comp-left { display: flex; align-items: center; gap: 6px; opacity: 0.78; }
+  .m-send-btn { padding: 3px 10px; border-radius: 7px; font-weight: 700; font-size: 10.5px; }
+
+  /* Right Tools Rail */
+  .m-tools {
+    display: flex; flex-direction: column; align-items: center; padding: 10px 0; gap: 6px;
+    border-left: 1px solid rgba(255,255,255,0.08);
+  }
+  .m-tool-ic {
+    width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; opacity: 0.68;
+  }
+  .m-tool-ic svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  pre.json-out {
+    margin: 0; padding: 11px; border-radius: 10px;
+    background: color-mix(in srgb, var(--bg) 82%, #000);
+    border: 1px solid var(--line); color: var(--fg); font-family: var(--mono); font-size: 11px;
+    max-height: 196px; overflow: auto; white-space: pre;
+  }
+  .steps { margin: 0; padding-left: 18px; color: var(--muted); font-size: 12px; display: flex; flex-direction: column; gap: 4px; }
+  .steps code { font-family: var(--mono); color: var(--fg); background: color-mix(in srgb, var(--bg) 65%, var(--card)); padding: 1px 5px; border-radius: 4px; }
   .toast {
     position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
     background: #102027; color: #e9fbfa; border: 1px solid rgba(79, 209, 197, 0.55);
     padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 600;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    opacity: 0; pointer-events: none; transition: opacity .18s; z-index: 99;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); opacity: 0; pointer-events: none; transition: opacity .18s; z-index: 99;
   }
   .toast.show { opacity: 1; }
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .colors-3 { display: flex; align-items: center; gap: 8px; }
-  .hint { font-size: 11px; color: var(--muted); margin: 0; }
 </style>
 </head>
 <body>
@@ -329,7 +382,7 @@
     </div>
   </header>
 
-  <main class="main">
+  <main class="main" id="main-grid">
     <aside class="controls">
       <section class="section">
         <div class="sec-title"><span id="t-base">基础配色预设</span></div>
@@ -378,6 +431,7 @@
                 <option value="workbench">workbench</option>
                 <option value="conversation">conversation</option>
                 <option value="sidebar">sidebar</option>
+                <option value="welcome">welcome</option>
               </select>
             </div>
             <div>
@@ -411,24 +465,24 @@
             <div class="row" style="gap:4px;">
               <label class="hint">X</label>
               <input type="range" id="in-posx" min="0" max="100" step="1" value="50">
-              <span class="val" id="val-posx" style="min-width:30px;">50</span>
+              <span class="val" id="val-posx" style="min-width:28px;">50</span>
             </div>
             <div class="row" style="gap:4px;">
               <label class="hint">Y</label>
               <input type="range" id="in-posy" min="0" max="100" step="1" value="50">
-              <span class="val" id="val-posy" style="min-width:30px;">50</span>
+              <span class="val" id="val-posy" style="min-width:28px;">50</span>
             </div>
           </div>
           <div class="row">
             <label id="t-lbl-overlay">叠色遮罩</label>
             <div style="display:flex;align-items:center;gap:6px;">
               <input type="color" id="in-ov-col" value="#0a1220">
-              <input type="range" id="in-ov-a" min="0" max="0.75" step="0.05" value="0" style="width:90px;">
-              <span class="val" id="val-ov-a" style="min-width:32px;">0.00</span>
+              <input type="range" id="in-ov-a" min="0" max="0.75" step="0.05" value="0" style="width:86px;">
+              <span class="val" id="val-ov-a" style="min-width:30px;">0.00</span>
             </div>
           </div>
           <div class="row">
-            <label id="t-lbl-mobile">手机端隐藏动图/背景</label>
+            <label id="t-lbl-mobile">手机端隐藏背景图</label>
             <input type="checkbox" id="in-mobile-hide">
           </div>
         </div>
@@ -454,8 +508,8 @@
         <div class="sec-title"><span id="t-glass">玻璃质感与风格</span></div>
         <div class="row">
           <label id="t-lbl-surfop">面板不透明度</label>
-          <input type="range" id="in-surfop" min="0.1" max="1" step="0.02" value="0.65">
-          <span class="val" id="val-surfop">0.65</span>
+          <input type="range" id="in-surfop" min="0.1" max="1" step="0.02" value="0.62">
+          <span class="val" id="val-surfop">0.62</span>
         </div>
         <div class="row">
           <label id="t-lbl-corners">圆角</label>
@@ -505,35 +559,156 @@
     </aside>
 
     <section class="stage">
-      <div class="preview-frame" id="pv-frame">
-        <div class="pv-bg-layer">
-          <div class="pv-bg-img" id="pv-bg-img"></div>
-          <div class="pv-bg-overlay" id="pv-bg-ov"></div>
+      <div class="pv-toolbar">
+        <div class="seg" id="seg-view">
+          <button data-view="chat" class="active" id="tv-chat">对话界面</button>
+          <button data-view="welcome" id="tv-welcome">新对话欢迎页</button>
+          <button data-view="term" id="tv-term">终端配色</button>
         </div>
-        <div class="pv-rail" id="pv-rail">
-          <div class="pv-rail-dot" id="pv-rd0"></div>
-          <div class="pv-rail-dot" id="pv-rd1"></div>
-          <div class="pv-rail-dot" id="pv-rd2"></div>
-        </div>
-        <div class="pv-side" id="pv-side">
-          <div class="pv-side-item" id="pv-s0">Aurora Drift</div>
-          <div class="pv-side-item" id="pv-s1">Mist Ripple</div>
-          <div class="pv-side-item" id="pv-s2">Studio</div>
-        </div>
-        <div class="pv-chat" id="pv-chat">
-          <div class="pv-hdr" id="pv-hdr">
-            <span id="pv-title">My Glass Mist</span>
-            <span style="font-size:11px;opacity:.75;" id="pv-badge">Live preview</span>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <div class="seg" id="seg-dev">
+            <button data-dev="desktop" class="active" id="td-desk">桌面端</button>
+            <button data-dev="phone" id="td-phone">手机端</button>
           </div>
-          <div class="pv-body" id="pv-body">
-            <div class="pv-bub me" id="pv-b-me">把这张极光湖景调成半透明毛玻璃背景，文字要清晰。</div>
-            <div class="pv-bub" id="pv-b-ai">已应用自定义背景与玻璃面板，对比度达标，点击右上角即可导出 Mira v6 主题 JSON。</div>
-            <div class="pv-code" id="pv-code"></div>
+          <button class="btn sm" id="btn-expand">展开预览</button>
+        </div>
+      </div>
+
+      <div class="pv-wrap">
+        <div class="mira-win ptr-on" id="mira-win">
+          <div class="m-bg" id="m-bg">
+            <div class="m-bg-img" id="pv-bg-img"></div>
+            <div class="m-bg-ov" id="pv-bg-ov"></div>
           </div>
-          <div class="pv-welcome" id="pv-welcome">welcome area</div>
-          <div class="pv-input" id="pv-input">
-            <span style="opacity:.65;" id="pv-ph">输入消息…</span>
-            <span id="pv-send" style="padding:3px 10px;border-radius:7px;font-weight:700;font-size:11px;">Send</span>
+          <div class="m-ptr-glow" id="m-ptr-glow"></div>
+
+          <!-- Leftmost Icon Rail -->
+          <div class="m-rail" id="m-rail">
+            <div class="m-space-icon">M</div>
+            <button class="m-nav-btn active" title="Chats">
+              <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span class="m-badge" id="m-unread">3</span>
+            </button>
+            <button class="m-nav-btn" title="Sessions">
+              <svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            </button>
+            <button class="m-nav-btn" title="Work items">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="14" x2="13" y2="14"/></svg>
+            </button>
+            <button class="m-nav-btn" title="Library">
+              <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </button>
+            <button class="m-nav-btn" title="Workspaces">
+              <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            </button>
+            <div class="m-spacer"></div>
+            <div class="m-avatar">H</div>
+          </div>
+
+          <!-- Session Sidebar -->
+          <div class="m-side" id="m-side">
+            <div class="m-side-top">
+              <span class="m-side-title" id="m-side-title">会话</span>
+              <span style="font-size:13px;opacity:.7;">+</span>
+            </div>
+            <div class="m-search" id="m-search">⌕ <span id="m-search-txt">搜索会话…</span></div>
+            <div class="m-sec-lbl" id="m-sec-active">进行中</div>
+            <div class="m-sess" data-sess="0" id="ms-0">
+              <div class="m-sess-top"><span class="m-dot" id="md-0"></span><span id="mt-0">极光壁纸调优</span></div>
+              <div class="m-sess-meta">Claude Code · 刚刚</div>
+            </div>
+            <div class="m-sess" data-sess="1" id="ms-1">
+              <div class="m-sess-top"><span class="m-dot" id="md-1"></span><span id="mt-1">等待确认 PR</span></div>
+              <div class="m-sess-meta">Codex · 2 分钟前</div>
+            </div>
+            <div class="m-sec-lbl" id="m-sec-recent">最近</div>
+            <div class="m-sess" data-sess="2" id="ms-2">
+              <div class="m-sess-top"><span class="m-dot" id="md-2"></span><span id="mt-2">发布 v1.4.2 校验</span></div>
+              <div class="m-sess-meta">Antigravity · 已完成</div>
+            </div>
+            <div class="m-sess" data-sess="3" id="ms-3">
+              <div class="m-sess-top"><span class="m-dot" id="md-3"></span><span id="mt-3">测试构建告警</span></div>
+              <div class="m-sess-meta">Codex · 失败</div>
+            </div>
+          </div>
+
+          <!-- Main Content Pane -->
+          <div class="m-main" id="m-main">
+            <div class="m-hdr" id="m-hdr">
+              <div class="m-hdr-left">
+                <div class="m-win-dots">
+                  <span style="background:#ff5f56"></span>
+                  <span style="background:#ffbd2e"></span>
+                  <span style="background:#27c93f"></span>
+                </div>
+                <span class="m-hdr-title" id="pv-title">My Glass Mist</span>
+                <span class="m-agent-pill" id="pv-agent">Claude Code</span>
+              </div>
+              <div class="m-tabs" id="m-tabs">
+                <button class="m-tab active" data-tab="chat">Chat</button>
+                <button class="m-tab" data-tab="term">Term</button>
+              </div>
+            </div>
+
+            <!-- Conversation View -->
+            <div class="m-body" id="view-chat">
+              <div class="m-conv-tex" id="m-conv-tex"></div>
+              <div class="m-msg me" id="m-msg-me">
+                <div class="m-msg-role" id="m-role-me">You · 02:26</div>
+                <div class="m-bub" id="pv-b-me">把这张壁纸调成半透明毛玻璃背景，确保代码和气泡文字清晰可读。</div>
+              </div>
+              <div class="m-msg" id="m-msg-ai">
+                <div class="m-msg-role"><span class="m-dot" id="md-ai"></span><span id="m-role-ai">Assistant · running beam</span></div>
+                <div class="m-bub" id="pv-b-ai">
+                  <span id="pv-ai-txt">已应用自定义背景、玻璃不透明度与动效参数；移动鼠标可实时感受边缘光。</span>
+                  <div class="m-code" id="pv-code"></div>
+                  <div class="m-status-row" id="m-status-row"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Welcome View -->
+            <div class="m-welcome-view" id="view-welcome" style="display:none;position:relative;">
+              <div class="m-welcome-logo">M</div>
+              <div style="font-size:15px;font-weight:700;" id="m-wel-title">今天想一起完成什么？</div>
+              <div style="font-size:11.5px;opacity:.7;" id="m-wel-sub">选择工作区或直接输入，开始新会话</div>
+              <div class="m-welcome-starters">
+                <span class="m-starter" id="ms-p1">预览自定义壁纸</span>
+                <span class="m-starter" id="ms-p2">检查 WCAG 对比度</span>
+                <span class="m-starter" id="ms-p3">导出 Mira 主题</span>
+              </div>
+              <div class="m-welcome-wm" id="m-welcome-wm">welcome area · Lumi</div>
+            </div>
+
+            <!-- Terminal View -->
+            <div class="m-term" id="view-term" style="display:none;">
+              <div id="m-term-lines"></div>
+              <div class="m-ansi-bar" id="m-ansi-bar"></div>
+            </div>
+
+            <!-- Composer -->
+            <div class="m-composer-wrap" id="m-comp-wrap">
+              <div class="m-composer beam" id="pv-input">
+                <span class="m-comp-ph" id="pv-ph">输入消息，⌘K 搜索…</span>
+                <div class="m-comp-bar">
+                  <div class="m-comp-left">
+                    <span id="m-comp-model">Claude · High</span>
+                    <span>·</span>
+                    <span id="m-comp-mode">Glass preview</span>
+                  </div>
+                  <span class="m-send-btn" id="pv-send">发送</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Micro Toolbar -->
+          <div class="m-tools" id="m-tools">
+            <div class="m-tool-ic" title="Git"><svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg></div>
+            <div class="m-tool-ic" title="Files"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+            <div class="m-spacer"></div>
+            <div class="m-tool-ic" title="Credit"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6"/></svg></div>
+            <div class="m-tool-ic" title="Appearance"><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg></div>
           </div>
         </div>
       </div>
@@ -560,184 +735,81 @@
 (function () {
   const PRESETS = [
     {
-      key: "aurora-live",
-      nameZh: "极光流影 · 深色",
-      nameEn: "Aurora Drift · Dark",
-      family: "dark",
+      key: "aurora-live", nameZh: "极光流影 · 深色", nameEn: "Aurora Drift · Dark", family: "dark",
       colors: { bg: "#141824", chrome: "#0f131d", fg: "#eef2ff", accent: "#6ad2f5" },
-      surfaceOpacity: 0.62,
-      run: "beam",
-      scene: ["#0d101b", "#5fd0f5", "#48358a"],
-      speed: 0.38,
-      sidebar: "rgba(11, 16, 28, 0.56)",
-      header: "rgba(16, 22, 36, 0.64)",
-      bubble: "#1b2030",
-      bubbleOwn: "#23304c",
-      navBg: "#0b0e17",
-      navOn: "#283959",
-      termBg: "#10141f",
-      synKw: "#c7a6ff",
-      synFn: "#7ed3f7",
-      synSt: "#9be0b5",
-      primary: "#6ad2f5",
-      primaryFg: "#0b1a24",
-      accentText: "#92e0fa",
-      accentFg: "#0b1a24",
-      fg4: "#aab6d9",
-      fg5: "#9aa7cc",
-      fgFaint: "#8795bc",
-      glowA: "rgba(106, 210, 245, 0.86)",
-      glowB: "rgba(167, 139, 250, 0.64)",
-      rowOn: "#283959",
-      rowOnFg: "#a2e5fb"
+      surfaceOpacity: 0.62, run: "beam", scene: ["#0d101b", "#5fd0f5", "#48358a"], speed: 0.38,
+      sidebar: "rgba(11, 16, 28, 0.56)", header: "rgba(16, 22, 36, 0.64)",
+      bubble: "#1b2030", bubbleOwn: "#23304c", navBg: "#0b0e17", navOn: "#283959", navOnFg: "#a2e5fb",
+      termBg: "#10141f", synKw: "#c7a6ff", synFn: "#7ed3f7", synSt: "#9be0b5", synNum: "#f7bd8b", synCmt: "#8c9ac0",
+      ok: "#85e3b3", warn: "#f5ca7a", err: "#ff9cac", info: "#96c7ff",
+      accentText: "#92e0fa", fg4: "#aab6d9", fg5: "#9aa7cc", fgFaint: "#8795bc",
+      glowA: "rgba(106, 210, 245, 0.86)", glowB: "rgba(167, 139, 250, 0.64)",
+      rowOn: "#283959", rowOnFg: "#a2e5fb",
+      ansi: ["#0b0e17","#f5899b","#80dba5","#f0c878","#80bfff","#c4a3ff","#6ad2f5","#dce3f7","#818fb5","#ffb2bf","#a6ecc0","#ffdd96","#a9d4ff","#dcc6ff","#9ae3fc","#f5f7ff"]
     },
     {
-      key: "ripple-live",
-      nameZh: "晴雾涟漪 · 浅色",
-      nameEn: "Mist Ripple · Light",
-      family: "light",
+      key: "ripple-live", nameZh: "晴雾涟漪 · 浅色", nameEn: "Mist Ripple · Light", family: "light",
       colors: { bg: "#f3f9f9", chrome: "#e8f3f3", fg: "#122427", accent: "#0c7f75" },
-      surfaceOpacity: 0.68,
-      run: "ring",
-      scene: ["#eaf5f5", "#43cfc4", "#8fdbe6"],
-      speed: 0.30,
-      sidebar: "rgba(232, 244, 244, 0.64)",
-      header: "rgba(243, 250, 250, 0.68)",
-      bubble: "#edf6f6",
-      bubbleOwn: "#dcf1ef",
-      navBg: "#dcebeb",
-      navOn: "#c8e9e5",
-      termBg: "#ecf5f5",
-      synKw: "#8d3478",
-      synFn: "#155d8f",
-      synSt: "#246e48",
-      primary: "#0c7c73",
-      primaryFg: "#f5fffe",
-      accentText: "#0a6b63",
-      accentFg: "#f6fffe",
-      fg4: "#3d5b61",
-      fg5: "#47666c",
-      fgFaint: "#526f75",
-      glowA: "rgba(12, 170, 158, 0.72)",
-      glowB: "rgba(80, 198, 224, 0.56)",
-      rowOn: "#ccebe7",
-      rowOnFg: "#085750"
+      surfaceOpacity: 0.68, run: "ring", scene: ["#eaf5f5", "#43cfc4", "#8fdbe6"], speed: 0.30,
+      sidebar: "rgba(232, 244, 244, 0.64)", header: "rgba(243, 250, 250, 0.68)",
+      bubble: "#edf6f6", bubbleOwn: "#dcf1ef", navBg: "#dcebeb", navOn: "#c8e9e5", navOnFg: "#085750",
+      termBg: "#ecf5f5", synKw: "#8d3478", synFn: "#155d8f", synSt: "#246e48", synNum: "#a64c1e", synCmt: "#567076",
+      ok: "#176f4a", warn: "#8a5a0a", err: "#b0323a", info: "#155d8f",
+      accentText: "#0a6b63", fg4: "#3d5b61", fg5: "#47666c", fgFaint: "#526f75",
+      glowA: "rgba(12, 170, 158, 0.72)", glowB: "rgba(80, 198, 224, 0.56)",
+      rowOn: "#ccebe7", rowOnFg: "#085750",
+      ansi: ["#122427","#b5363f","#1f754d","#91620e","#1b6399","#7c3f99","#0e747a","#d9e7e7","#526c72","#d44b55","#289160","#b07b16","#257ab8","#9850b8","#129199","#f5fbfb"]
     },
     {
-      key: "abyss",
-      nameZh: "玄潮 · 深色",
-      nameEn: "Deep Tide · Dark",
-      family: "dark",
+      key: "abyss", nameZh: "玄潮 · 深色", nameEn: "Deep Tide · Dark", family: "dark",
       colors: { bg: "#111b20", chrome: "#0d1519", fg: "#e8f6f6", accent: "#4fd1c5" },
-      surfaceOpacity: 0.74,
-      run: "beam",
-      scene: ["#0a1318", "#3fd4c7", "#145369"],
-      speed: 0.36,
-      sidebar: "rgba(11, 20, 25, 0.64)",
-      header: "rgba(17, 27, 32, 0.72)",
-      bubble: "#17242b",
-      bubbleOwn: "#193b3f",
-      navBg: "#0a1114",
-      navOn: "#1f494d",
-      termBg: "#0e171c",
-      synKw: "#e8a0d5",
-      synFn: "#86cdf7",
-      synSt: "#9fdba2",
-      primary: "#4fd1c5",
-      primaryFg: "#08201e",
-      accentText: "#7ae9df",
-      accentFg: "#08201e",
-      fg4: "#a4c2c5",
-      fg5: "#95b5b9",
-      fgFaint: "#80a3a8",
-      glowA: "rgba(79, 209, 197, 0.85)",
-      glowB: "rgba(103, 220, 231, 0.62)",
-      rowOn: "#1f494d",
-      rowOnFg: "#8cf2e8"
+      surfaceOpacity: 0.74, run: "beam", scene: ["#0a1318", "#3fd4c7", "#145369"], speed: 0.36,
+      sidebar: "rgba(11, 20, 25, 0.64)", header: "rgba(17, 27, 32, 0.72)",
+      bubble: "#17242b", bubbleOwn: "#193b3f", navBg: "#0a1114", navOn: "#1f494d", navOnFg: "#8cf2e8",
+      termBg: "#0e171c", synKw: "#e8a0d5", synFn: "#86cdf7", synSt: "#9fdba2", synNum: "#f6ba88", synCmt: "#88a9ae",
+      ok: "#7de0a8", warn: "#f4cb7a", err: "#ff99a0", info: "#8fd0f7",
+      accentText: "#7ae9df", fg4: "#a4c2c5", fg5: "#95b5b9", fgFaint: "#80a3a8",
+      glowA: "rgba(79, 209, 197, 0.85)", glowB: "rgba(103, 220, 231, 0.62)",
+      rowOn: "#1f494d", rowOnFg: "#8cf2e8",
+      ansi: ["#0a1114","#f2838c","#7dd99e","#f0c674","#7cbdf2","#c7a1f2","#5ed9d6","#d4e8e8","#78989e","#ffaeb4","#a3ebb9","#ffdb91","#a6d6ff","#dfc4ff","#8ef0ee","#f2fbfb"]
     },
     {
-      key: "glaze",
-      nameZh: "琉璃 · 浅色",
-      nameEn: "Pearl Glaze · Light",
-      family: "light",
+      key: "glaze", nameZh: "琉璃 · 浅色", nameEn: "Pearl Glaze · Light", family: "light",
       colors: { bg: "#f6f7fc", chrome: "#eceff8", fg: "#1a1f36", accent: "#4361ee" },
-      surfaceOpacity: 0.80,
-      run: "ring",
-      scene: ["#eef1fb", "#6f8df7", "#bfa8ff"],
-      speed: 0.30,
-      sidebar: "rgba(236, 239, 248, 0.72)",
-      header: "rgba(246, 247, 252, 0.74)",
-      bubble: "#f1f3fa",
-      bubbleOwn: "#e2e7fb",
-      navBg: "#e1e5f2",
-      navOn: "#d4dcfa",
-      termBg: "#eff2fa",
-      synKw: "#7c32a8",
-      synFn: "#2751a8",
-      synSt: "#236b54",
-      primary: "#3a54d1",
-      primaryFg: "#f8faff",
-      accentText: "#2f47b8",
-      accentFg: "#f7f9ff",
-      fg4: "#485175",
-      fg5: "#525b80",
-      fgFaint: "#5c6487",
-      glowA: "rgba(67, 97, 238, 0.70)",
-      glowB: "rgba(148, 120, 245, 0.54)",
-      rowOn: "#d8e0fa",
-      rowOnFg: "#243a9e"
+      surfaceOpacity: 0.80, run: "ring", scene: ["#eef1fb", "#6f8df7", "#bfa8ff"], speed: 0.30,
+      sidebar: "rgba(236, 239, 248, 0.72)", header: "rgba(246, 247, 252, 0.74)",
+      bubble: "#f1f3fa", bubbleOwn: "#e2e7fb", navBg: "#e1e5f2", navOn: "#d4dcfa", navOnFg: "#243a9e",
+      termBg: "#eff2fa", synKw: "#7c32a8", synFn: "#2751a8", synSt: "#236b54", synNum: "#a34a22", synCmt: "#5b6485",
+      ok: "#196f52", warn: "#8a5a0c", err: "#b0324c", info: "#25589e",
+      accentText: "#2f47b8", fg4: "#485175", fg5: "#525b80", fgFaint: "#5c6487",
+      glowA: "rgba(67, 97, 238, 0.70)", glowB: "rgba(148, 120, 245, 0.54)",
+      rowOn: "#d8e0fa", rowOnFg: "#243a9e",
+      ansi: ["#1a1f36","#b53650","#1f7354","#916210","#2e54b8","#7a36a6","#187085","#dde1f0","#5c6487","#d44864","#298f6a","#b07c18","#416ae0","#954bc4","#1f8ba6","#f8f9fd"]
     }
   ];
 
   const I18N = {
     zh: {
-      title: "琉光壁纸工坊",
-      sub: "纯沙箱调图 · 零权限 · 一键导出 Mira v6 主题 JSON",
-      save: "保存预设",
-      copy: "复制 JSON",
-      download: "导出主题 JSON",
-      base: "基础配色预设",
-      identity: "主题信息",
-      id: "文件名 ID",
-      name: "显示名称",
-      accent: "强调色",
-      bgmode: "背景模式",
-      modeImg: "自定义图片",
-      modeLiq: "GPU 液态",
-      dropTitle: "点击或拖拽本地图片到此处",
-      dropSub: "支持 PNG / JPEG / WebP / 动态 WebP（仅本地预览，绝不上传）",
-      area: "作用区域",
-      size: "填充方式",
-      src: "导出文件名（放入 themes/assets/）",
-      blur: "模糊 blur",
-      imgop: "图不透明",
-      bright: "亮度",
-      overlay: "叠色遮罩",
-      mobile: "手机端隐藏背景图",
-      scol: "液态三色",
-      speed: "流动速度",
-      glass: "玻璃质感与风格",
-      surfop: "面板不透明度",
-      corners: "圆角",
-      depth: "层次",
-      bubble: "气泡形状",
-      motion: "原生交互动效",
-      run: "运行光效",
-      ptr: "鼠标边缘光 pointer: light",
-      sel: "液态选中 select: liquid",
-      msg: "消息浮起 message: rise",
-      sw: "扩散切换 switch: reveal",
-      saved: "已保存预设",
-      contrast: "WCAG 对比度自检",
-      exportTitle: "生成的 Mira v6 主题 JSON",
-      liveBadge: "实时预览",
-      bMe: "把这张壁纸调成半透明毛玻璃背景，文字要清晰。",
-      bAi: "已应用自定义参数与对比度校验，点击右上角即可导出 Mira v6 主题 JSON。",
-      ph: "输入消息…",
-      copied: "已复制主题 JSON",
-      downloaded: "已导出 ",
-      savedOk: "已保存预设：",
-      loadedImg: "已载入本地预览图：",
+      title: "琉光壁纸工坊", sub: "纯沙箱调图 · 零权限 · 一键导出 Mira v6 主题 JSON",
+      save: "保存预设", copy: "复制 JSON", download: "导出主题 JSON",
+      base: "基础配色预设", identity: "主题信息", id: "文件名 ID", name: "显示名称", accent: "强调色",
+      bgmode: "背景模式", modeImg: "自定义图片", modeLiq: "GPU 液态",
+      dropTitle: "点击或拖拽本地图片到此处", dropSub: "支持 PNG / JPEG / WebP / 动态 WebP（仅本地预览，绝不上传）",
+      area: "作用区域", size: "填充方式", src: "导出文件名（放入 themes/assets/）",
+      blur: "模糊 blur", imgop: "图不透明", bright: "亮度", overlay: "叠色遮罩", mobile: "手机端隐藏背景图",
+      scol: "液态三色", speed: "流动速度", glass: "玻璃质感与风格", surfop: "面板不透明度",
+      corners: "圆角", depth: "层次", bubble: "气泡形状", motion: "原生交互动效", run: "运行光效",
+      ptr: "鼠标边缘光 pointer: light", sel: "液态选中 select: liquid", msg: "消息浮起 message: rise", sw: "扩散切换 switch: reveal",
+      saved: "已保存预设", contrast: "WCAG 对比度自检", exportTitle: "生成的 Mira v6 主题 JSON",
+      vChat: "对话界面", vWel: "新对话欢迎页", vTerm: "终端配色", dDesk: "桌面端", dPhone: "手机端",
+      expand: "展开预览", collapse: "收起面板", sideTitle: "会话", searchTxt: "搜索会话…",
+      secAct: "进行中", secRec: "最近", s0: "极光壁纸调优", s1: "等待确认 PR", s2: "发布 v1.4.2 校验", s3: "测试构建告警",
+      bMe: "把这张壁纸调成半透明毛玻璃背景，确保代码和气泡文字清晰可读。",
+      bAi: "已应用自定义背景、玻璃不透明度与动效参数；移动鼠标可实时感受边缘光。",
+      welTitle: "今天想一起完成什么？", welSub: "选择工作区或直接输入，开始新会话",
+      sp1: "预览自定义壁纸", sp2: "检查 WCAG 对比度", sp3: "导出 Mira 主题",
+      ph: "输入消息，⌘K 搜索…", send: "发送", copied: "已复制主题 JSON", downloaded: "已导出 ",
+      savedOk: "已保存预设：", loadedImg: "已载入本地预览图：",
       stepsImg: (id, fn) => [
         `把导出文件放到 <code>~/.mirasim/themes/${id}.json</code>（Windows 为 <code>%USERPROFILE%\\.mirasim\\themes\\${id}.json</code>）。`,
         `把你选的原始图片复制到 <code>~/.mirasim/themes/assets/${fn}</code>（纯沙箱无权代写磁盘）。`,
@@ -749,53 +821,26 @@
       ]
     },
     en: {
-      title: "Glass Mist Studio",
-      sub: "Pure sandbox · Zero permissions · Export Mira v6 theme JSON",
-      save: "Save preset",
-      copy: "Copy JSON",
-      download: "Export JSON",
-      base: "Base palette",
-      identity: "Theme identity",
-      id: "File ID",
-      name: "Label",
-      accent: "Accent",
-      bgmode: "Background mode",
-      modeImg: "Custom image",
-      modeLiq: "GPU liquid",
-      dropTitle: "Click or drop a local image here",
-      dropSub: "PNG / JPEG / WebP / animated WebP (local preview only, never uploaded)",
-      area: "Area",
-      size: "Size",
-      src: "Image filename (put in themes/assets/)",
-      blur: "Blur",
-      imgop: "Image opacity",
-      bright: "Brightness",
-      overlay: "Overlay wash",
-      mobile: "Hide image on mobile",
-      scol: "Liquid colors",
-      speed: "Flow speed",
-      glass: "Glass & style",
-      surfop: "Surface opacity",
-      corners: "Corners",
-      depth: "Depth",
-      bubble: "Bubbles",
-      motion: "Native motion effects",
-      run: "Run glow",
-      ptr: "Pointer light (pointer: light)",
-      sel: "Fluid selection (select: liquid)",
-      msg: "Message rise (message: rise)",
-      sw: "Theme reveal (switch: reveal)",
-      saved: "Saved presets",
-      contrast: "WCAG contrast check",
-      exportTitle: "Generated Mira v6 theme JSON",
-      liveBadge: "Live preview",
-      bMe: "Make this wallpaper a translucent glass theme with crisp text.",
-      bAi: "Parameters and contrast checked. Click Export JSON to save a Mira v6 theme.",
-      ph: "Type a message…",
-      copied: "Theme JSON copied",
-      downloaded: "Exported ",
-      savedOk: "Saved preset: ",
-      loadedImg: "Loaded local preview: ",
+      title: "Glass Mist Studio", sub: "Pure sandbox · Zero permissions · Export Mira v6 theme JSON",
+      save: "Save preset", copy: "Copy JSON", download: "Export JSON",
+      base: "Base palette", identity: "Theme identity", id: "File ID", name: "Label", accent: "Accent",
+      bgmode: "Background mode", modeImg: "Custom image", modeLiq: "GPU liquid",
+      dropTitle: "Click or drop a local image here", dropSub: "PNG / JPEG / WebP / animated WebP (local preview only, never uploaded)",
+      area: "Area", size: "Size", src: "Image filename (put in themes/assets/)",
+      blur: "Blur", imgop: "Image opacity", bright: "Brightness", overlay: "Overlay wash", mobile: "Hide image on mobile",
+      scol: "Liquid colors", speed: "Flow speed", glass: "Glass & style", surfop: "Surface opacity",
+      corners: "Corners", depth: "Depth", bubble: "Bubbles", motion: "Native motion effects", run: "Run glow",
+      ptr: "Pointer light (pointer: light)", sel: "Fluid selection (select: liquid)", msg: "Message rise (message: rise)", sw: "Theme reveal (switch: reveal)",
+      saved: "Saved presets", contrast: "WCAG contrast check", exportTitle: "Generated Mira v6 theme JSON",
+      vChat: "Conversation", vWel: "Welcome", vTerm: "Terminal", dDesk: "Desktop", dPhone: "Phone",
+      expand: "Expand", collapse: "Show controls", sideTitle: "Sessions", searchTxt: "Search sessions…",
+      secAct: "Active", secRec: "Recent", s0: "Aurora wallpaper tuning", s1: "Awaiting PR approval", s2: "Release v1.4.2 check", s3: "Test build warning",
+      bMe: "Make this wallpaper a translucent glass theme with crisp code and chat text.",
+      bAi: "Custom background, glass opacity and motion applied. Move your cursor over the window to preview edge glow.",
+      welTitle: "What are we building today?", welSub: "Pick a workspace or type below to start a new session",
+      sp1: "Preview wallpaper", sp2: "Check WCAG contrast", sp3: "Export Mira theme",
+      ph: "Message, ⌘K to search…", send: "Send", copied: "Theme JSON copied", downloaded: "Exported ",
+      savedOk: "Saved preset: ", loadedImg: "Loaded local preview: ",
       stepsImg: (id, fn) => [
         `Save the exported file to <code>~/.mirasim/themes/${id}.json</code>.`,
         `Copy your original image into <code>~/.mirasim/themes/assets/${fn}</code> (sandbox cannot write disk).`,
@@ -809,77 +854,40 @@
   };
 
   let lang = (navigator.language || "zh").toLowerCase().startsWith("zh") ? "zh" : "en";
+  let pvView = "chat";
+  let pvDev = "desktop";
+  let pvSess = 0;
+  let expanded = false;
   let previewDataUrl = "";
   let savedPresets = [];
+
   const state = {
-    presetKey: "aurora-live",
-    mode: "image",
-    id: "my-glass-mist",
-    label: "My Glass Mist",
-    accent: "#6ad2f5",
-    area: "window",
-    size: "cover",
-    filename: "my-wallpaper.webp",
-    blur: 0,
-    imgOpacity: 0.96,
-    brightness: 1,
-    posX: 50,
-    posY: 50,
-    ovCol: "#0a1220",
-    ovAlpha: 0,
-    mobileHide: false,
-    sceneColors: ["#0d101b", "#5fd0f5", "#48358a"],
-    speed: 0.38,
-    surfaceOpacity: 0.62,
-    corners: "round",
-    depth: "standard",
-    bubble: "round",
-    run: "beam",
-    pointer: true,
-    select: true,
-    message: true,
-    sw: true
+    presetKey: "aurora-live", mode: "image", id: "my-glass-mist", label: "My Glass Mist",
+    accent: "#6ad2f5", area: "window", size: "cover", filename: "my-wallpaper.webp",
+    blur: 0, imgOpacity: 0.96, brightness: 1, posX: 50, posY: 50,
+    ovCol: "#0a1220", ovAlpha: 0, mobileHide: false,
+    sceneColors: ["#0d101b", "#5fd0f5", "#48358a"], speed: 0.38,
+    surfaceOpacity: 0.62, corners: "round", depth: "standard", bubble: "round",
+    run: "beam", pointer: true, select: true, message: true, sw: true
   };
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   function toast(msg) {
-    try {
-      if (window.space && space.ui && typeof space.ui.toast === "function") {
-        space.ui.toast(msg);
-      }
-    } catch (_) {}
-    const el = $("toast");
-    el.textContent = msg;
-    el.classList.add("show");
-    clearTimeout(toast._t);
-    toast._t = setTimeout(() => el.classList.remove("show"), 2200);
+    try { if (window.space && space.ui && space.ui.toast) space.ui.toast(msg); } catch (_) {}
+    const el = $("toast"); el.textContent = msg; el.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2200);
   }
-
-  function storageGet(key) {
-    try {
-      if (window.space && space.storage && typeof space.storage.get === "function") {
-        return space.storage.get(key);
-      }
-    } catch (_) {}
-    try {
-      const raw = localStorage.getItem("glass_mist_studio:" + key);
-      return Promise.resolve(raw ? JSON.parse(raw) : null);
-    } catch (_) {
-      return Promise.resolve(null);
-    }
+  function storageGet(k) {
+    try { if (window.space && space.storage && space.storage.get) return space.storage.get(k); } catch (_) {}
+    try { const r = localStorage.getItem("gms:" + k); return Promise.resolve(r ? JSON.parse(r) : null); } catch (_) { return Promise.resolve(null); }
   }
-  function storageSet(key, val) {
-    try {
-      if (window.space && space.storage && typeof space.storage.set === "function") {
-        return space.storage.set(key, val);
-      }
-    } catch (_) {}
-    try { localStorage.setItem("glass_mist_studio:" + key, JSON.stringify(val)); } catch (_) {}
+  function storageSet(k, v) {
+    try { if (window.space && space.storage && space.storage.set) return space.storage.set(k, v); } catch (_) {}
+    try { localStorage.setItem("gms:" + k, JSON.stringify(v)); } catch (_) {}
     return Promise.resolve();
   }
-
   function safeId(raw) {
     let s = (raw || "").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "");
     if (!s) s = "my-glass-mist";
@@ -887,112 +895,60 @@
     return s.slice(0, 64);
   }
   function safeFilename(raw) {
-    const clean = (raw || "my-wallpaper.webp").replace(/[\\/]+/g, "").replace(/\.\./g, "").trim();
-    return clean || "my-wallpaper.webp";
+    return (raw || "my-wallpaper.webp").replace(/[\\/]+/g, "").replace(/\.\./g, "").trim() || "my-wallpaper.webp";
   }
-  function hexToRgba(hex, a) {
+  function hexRgba(hex, a) {
     const h = hex.replace("#", "");
-    const r = parseInt(h.slice(0, 2), 16) || 0;
-    const g = parseInt(h.slice(2, 4), 16) || 0;
-    const b = parseInt(h.slice(4, 6), 16) || 0;
-    return `rgba(${r}, ${g}, ${b}, ${a})`;
+    return `rgba(${parseInt(h.slice(0,2),16)||0}, ${parseInt(h.slice(2,4),16)||0}, ${parseInt(h.slice(4,6),16)||0}, ${a})`;
   }
-  function hexToRrggbbaa(hex, a) {
-    const h = hex.replace("#", "").padEnd(6, "0").slice(0, 6);
-    const aa = Math.round(Math.max(0, Math.min(1, a)) * 255).toString(16).padStart(2, "0");
-    return `#${h}${aa}`;
+  function hexRrggbbaa(hex, a) {
+    return "#" + hex.replace("#","").padEnd(6,"0").slice(0,6) + Math.round(Math.max(0,Math.min(1,a))*255).toString(16).padStart(2,"0");
   }
   function relLum(hex) {
     const h = hex.replace("#", "");
-    const ch = [0, 2, 4].map((i) => {
-      const c = parseInt(h.slice(i, i + 2), 16) / 255;
-      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
-    });
-    return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+    const c = [0,2,4].map(i => { const v = parseInt(h.slice(i,i+2),16)/255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055,2.4); });
+    return 0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2];
   }
-  function contrastRatio(c1, c2) {
-    const l1 = relLum(c1), l2 = relLum(c2);
-    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
-  }
-  function bestFg(hex) {
-    return contrastRatio("#ffffff", hex) >= contrastRatio("#0c1418", hex) ? "#f6fbff" : "#0b1a20";
-  }
-  function activePreset() {
-    return PRESETS.find((p) => p.key === state.presetKey) || PRESETS[0];
-  }
+  function contrastRatio(c1, c2) { const l1 = relLum(c1), l2 = relLum(c2); return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05); }
+  function bestFg(hex) { return contrastRatio("#ffffff", hex) >= contrastRatio("#0c1418", hex) ? "#f6fbff" : "#0b1a20"; }
+  function activePreset() { return PRESETS.find((p) => p.key === state.presetKey) || PRESETS[0]; }
 
   function buildThemeObject() {
     const p = activePreset();
     const accFg = bestFg(state.accent);
     const tokens = {
-      "--surface-0": p.colors.bg,
-      "--surface-1": p.colors.chrome,
-      "--th-window": "transparent",
-      "--th-sidebar": p.sidebar,
-      "--th-header": p.header,
-      "--th-fg": p.colors.fg,
-      "--th-fg-4": p.fg4,
-      "--th-fg-5": p.fg5,
-      "--th-fg-faint": p.fgFaint,
-      "--accent": state.accent,
-      "--accent-text": p.family === "dark" ? state.accent : p.accentText,
-      "--accent-fg": accFg,
-      "--brand-glow-a": hexToRgba(state.accent, p.family === "dark" ? 0.86 : 0.72),
-      "--brand-glow-b": p.glowB,
-      "--th-primary": state.accent,
-      "--th-primary-fg": accFg,
-      "--th-bubble": p.bubble,
-      "--th-bubble-own": p.bubbleOwn,
-      "--th-nav-bg": p.navBg,
-      "--th-nav-on": p.navOn,
-      "--th-row-on": p.rowOn,
-      "--th-row-on-fg": p.rowOnFg,
-      "--term-bg": p.termBg,
-      "--term-fg": p.colors.fg
+      "--surface-0": p.colors.bg, "--surface-1": p.colors.chrome, "--th-window": "transparent",
+      "--th-sidebar": p.sidebar, "--th-header": p.header,
+      "--th-fg": p.colors.fg, "--th-fg-4": p.fg4, "--th-fg-5": p.fg5, "--th-fg-faint": p.fgFaint,
+      "--accent": state.accent, "--accent-text": p.family === "dark" ? state.accent : p.accentText, "--accent-fg": accFg,
+      "--brand-glow-a": hexRgba(state.accent, p.family === "dark" ? 0.86 : 0.72), "--brand-glow-b": p.glowB,
+      "--th-primary": state.accent, "--th-primary-fg": accFg,
+      "--th-bubble": p.bubble, "--th-bubble-own": p.bubbleOwn,
+      "--th-nav-bg": p.navBg, "--th-nav-on": p.navOn, "--th-nav-on-fg": p.navOnFg,
+      "--th-row-on": p.rowOn, "--th-row-on-fg": p.rowOnFg,
+      "--term-bg": p.termBg, "--term-fg": p.colors.fg
     };
     const motion = {};
-    if (state.mode === "liquid") {
-      motion.scene = {
-        preset: "liquid",
-        colors: [...state.sceneColors],
-        speed: Number(state.speed.toFixed(2))
-      };
-    }
+    if (state.mode === "liquid") motion.scene = { preset: "liquid", colors: [...state.sceneColors], speed: Number(state.speed.toFixed(2)) };
     motion.run = state.run;
     if (state.pointer) motion.pointer = "light";
     if (state.select) motion.select = "liquid";
     if (state.message) motion.message = "rise";
     if (state.sw) motion.switch = "reveal";
-
     const out = {
-      label: (state.label || p.nameEn).slice(0, 40),
-      family: p.family,
-      colors: {
-        bg: p.colors.bg,
-        chrome: p.colors.chrome,
-        fg: p.colors.fg,
-        accent: state.accent
-      },
-      style: {
-        corners: state.corners,
-        depth: state.depth,
-        bubble: state.bubble
-      },
-      tokens,
-      motion,
-      surfaceOpacity: Number(state.surfaceOpacity.toFixed(2))
+      label: (state.label || p.nameEn).slice(0, 40), family: p.family,
+      colors: { bg: p.colors.bg, chrome: p.colors.chrome, fg: p.colors.fg, accent: state.accent },
+      style: { corners: state.corners, depth: state.depth, bubble: state.bubble },
+      tokens, motion, surfaceOpacity: Number(state.surfaceOpacity.toFixed(2))
     };
     if (state.mode === "image") {
       const img = {
-        area: state.area,
-        source: "assets/" + safeFilename(state.filename),
-        size: state.size,
-        position: [state.posX, state.posY],
-        opacity: Number(state.imgOpacity.toFixed(2)),
-        brightness: Number(state.brightness.toFixed(2))
+        area: state.area, source: "assets/" + safeFilename(state.filename),
+        size: state.size, position: [state.posX, state.posY],
+        opacity: Number(state.imgOpacity.toFixed(2)), brightness: Number(state.brightness.toFixed(2))
       };
       if (state.blur > 0) img.blur = state.blur;
-      if (state.ovAlpha > 0) img.overlay = hexToRrggbbaa(state.ovCol, state.ovAlpha);
+      if (state.ovAlpha > 0) img.overlay = hexRrggbbaa(state.ovCol, state.ovAlpha);
       if (state.mobileHide) img.mobile = { hidden: true };
       out.images = [img];
     }
@@ -1000,137 +956,81 @@
   }
 
   function renderPresetButtons() {
-    const grid = $("preset-grid");
-    grid.innerHTML = "";
+    const g = $("preset-grid"); g.innerHTML = "";
     for (const p of PRESETS) {
       const btn = document.createElement("button");
       btn.className = "preset-btn" + (state.presetKey === p.key ? " active" : "");
       btn.innerHTML = `<span class="swatch" style="background:linear-gradient(135deg,${p.colors.bg},${p.colors.accent})"></span><span>${esc(lang === "zh" ? p.nameZh : p.nameEn)}</span>`;
       btn.onclick = () => {
-        state.presetKey = p.key;
-        state.accent = p.colors.accent;
-        state.surfaceOpacity = p.surfaceOpacity;
-        state.run = p.run;
-        state.sceneColors = [...p.scene];
-        state.speed = p.speed;
-        syncInputsFromState();
-        renderPresetButtons();
-        renderAll();
+        state.presetKey = p.key; state.accent = p.colors.accent; state.surfaceOpacity = p.surfaceOpacity;
+        state.run = p.run; state.sceneColors = [...p.scene]; state.speed = p.speed;
+        syncInputs(); renderPresetButtons(); renderAll();
       };
-      grid.appendChild(btn);
+      g.appendChild(btn);
     }
   }
 
   function renderSaved() {
-    const sec = $("sec-saved");
-    const box = $("saved-list");
+    const sec = $("sec-saved"), box = $("saved-list");
     if (!savedPresets.length) { sec.style.display = "none"; return; }
-    sec.style.display = "flex";
-    box.innerHTML = "";
+    sec.style.display = "flex"; box.innerHTML = "";
     savedPresets.forEach((sp, i) => {
-      const pill = document.createElement("span");
-      pill.className = "saved-pill";
-      const load = document.createElement("button");
-      load.textContent = sp.label || sp.id;
-      load.onclick = () => {
-        Object.assign(state, sp);
-        syncInputsFromState();
-        renderPresetButtons();
-        renderAll();
-        toast((lang === "zh" ? "已载入：" : "Loaded: ") + (sp.label || sp.id));
-      };
-      const del = document.createElement("button");
-      del.className = "del";
-      del.textContent = "×";
-      del.onclick = () => {
-        savedPresets.splice(i, 1);
-        storageSet("presets", savedPresets);
-        renderSaved();
-      };
-      pill.appendChild(load);
-      pill.appendChild(del);
-      box.appendChild(pill);
+      const pill = document.createElement("span"); pill.className = "saved-pill";
+      const load = document.createElement("button"); load.textContent = sp.label || sp.id;
+      load.onclick = () => { Object.assign(state, sp); syncInputs(); renderPresetButtons(); renderAll(); };
+      const del = document.createElement("button"); del.className = "del"; del.textContent = "×";
+      del.onclick = () => { savedPresets.splice(i, 1); storageSet("presets", savedPresets); renderSaved(); };
+      pill.append(load, del); box.appendChild(pill);
     });
   }
 
   function applyLang() {
     const t = I18N[lang];
-    $("t-title").textContent = t.title;
-    $("t-sub").textContent = t.sub;
-    $("btn-save").textContent = t.save;
-    $("btn-copy").textContent = t.copy;
-    $("btn-download").textContent = t.download;
-    $("t-base").textContent = t.base;
-    $("t-identity").textContent = t.identity;
-    $("t-lbl-id").textContent = t.id;
-    $("t-lbl-name").textContent = t.name;
-    $("t-lbl-accent").textContent = t.accent;
-    $("t-bgmode").textContent = t.bgmode;
-    $("t-mode-img").textContent = t.modeImg;
-    $("t-mode-liq").textContent = t.modeLiq;
-    $("t-drop-title").textContent = t.dropTitle;
-    $("t-drop-sub").textContent = t.dropSub;
-    $("t-lbl-area").textContent = t.area;
-    $("t-lbl-size").textContent = t.size;
-    $("t-lbl-src").textContent = t.src;
-    $("t-lbl-blur").textContent = t.blur;
-    $("t-lbl-imgop").textContent = t.imgop;
-    $("t-lbl-bright").textContent = t.bright;
-    $("t-lbl-overlay").textContent = t.overlay;
-    $("t-lbl-mobile").textContent = t.mobile;
-    $("t-lbl-scol").textContent = t.scol;
-    $("t-lbl-speed").textContent = t.speed;
-    $("t-glass").textContent = t.glass;
-    $("t-lbl-surfop").textContent = t.surfop;
-    $("t-lbl-corners").textContent = t.corners;
-    $("t-lbl-depth").textContent = t.depth;
-    $("t-lbl-bubble").textContent = t.bubble;
-    $("t-motion").textContent = t.motion;
-    $("t-lbl-run").textContent = t.run;
-    $("t-lbl-ptr").textContent = t.ptr;
-    $("t-lbl-sel").textContent = t.sel;
-    $("t-lbl-msg").textContent = t.msg;
-    $("t-lbl-sw").textContent = t.sw;
-    $("t-saved").textContent = t.saved;
-    $("t-contrast").textContent = t.contrast;
-    $("t-export-title").textContent = t.exportTitle;
-    $("pv-badge").textContent = t.liveBadge;
-    $("pv-b-me").textContent = t.bMe;
-    $("pv-b-ai").textContent = t.bAi;
-    $("pv-ph").textContent = t.ph;
-    renderPresetButtons();
-    renderAll();
+    $("t-title").textContent = t.title; $("t-sub").textContent = t.sub;
+    $("btn-save").textContent = t.save; $("btn-copy").textContent = t.copy; $("btn-download").textContent = t.download;
+    $("t-base").textContent = t.base; $("t-identity").textContent = t.identity;
+    $("t-lbl-id").textContent = t.id; $("t-lbl-name").textContent = t.name; $("t-lbl-accent").textContent = t.accent;
+    $("t-bgmode").textContent = t.bgmode; $("t-mode-img").textContent = t.modeImg; $("t-mode-liq").textContent = t.modeLiq;
+    $("t-drop-title").textContent = t.dropTitle; $("t-drop-sub").textContent = t.dropSub;
+    $("t-lbl-area").textContent = t.area; $("t-lbl-size").textContent = t.size; $("t-lbl-src").textContent = t.src;
+    $("t-lbl-blur").textContent = t.blur; $("t-lbl-imgop").textContent = t.imgop; $("t-lbl-bright").textContent = t.bright;
+    $("t-lbl-overlay").textContent = t.overlay; $("t-lbl-mobile").textContent = t.mobile;
+    $("t-lbl-scol").textContent = t.scol; $("t-lbl-speed").textContent = t.speed;
+    $("t-glass").textContent = t.glass; $("t-lbl-surfop").textContent = t.surfop;
+    $("t-lbl-corners").textContent = t.corners; $("t-lbl-depth").textContent = t.depth; $("t-lbl-bubble").textContent = t.bubble;
+    $("t-motion").textContent = t.motion; $("t-lbl-run").textContent = t.run;
+    $("t-lbl-ptr").textContent = t.ptr; $("t-lbl-sel").textContent = t.sel; $("t-lbl-msg").textContent = t.msg; $("t-lbl-sw").textContent = t.sw;
+    $("t-saved").textContent = t.saved; $("t-contrast").textContent = t.contrast; $("t-export-title").textContent = t.exportTitle;
+    $("tv-chat").textContent = t.vChat; $("tv-welcome").textContent = t.vWel; $("tv-term").textContent = t.vTerm;
+    $("td-desk").textContent = t.dDesk; $("td-phone").textContent = t.dPhone;
+    $("btn-expand").textContent = expanded ? t.collapse : t.expand;
+    $("m-side-title").textContent = t.sideTitle; $("m-search-txt").textContent = t.searchTxt;
+    $("m-sec-active").textContent = t.secAct; $("m-sec-recent").textContent = t.secRec;
+    $("mt-0").textContent = t.s0; $("mt-1").textContent = t.s1; $("mt-2").textContent = t.s2; $("mt-3").textContent = t.s3;
+    $("pv-b-me").textContent = t.bMe; $("pv-ai-txt").textContent = t.bAi;
+    $("m-wel-title").textContent = t.welTitle; $("m-wel-sub").textContent = t.welSub;
+    $("ms-p1").textContent = t.sp1; $("ms-p2").textContent = t.sp2; $("ms-p3").textContent = t.sp3;
+    $("pv-ph").textContent = t.ph; $("pv-send").textContent = t.send;
+    renderPresetButtons(); renderAll();
   }
 
-  function syncInputsFromState() {
-    $("in-id").value = state.id;
-    $("in-label").value = state.label;
-    $("in-accent").value = state.accent;
-    $("val-accent").textContent = state.accent;
-    $("in-area").value = state.area;
-    $("in-size").value = state.size;
-    $("in-filename").value = state.filename;
+  function syncInputs() {
+    $("in-id").value = state.id; $("in-label").value = state.label;
+    $("in-accent").value = state.accent; $("val-accent").textContent = state.accent;
+    $("in-area").value = state.area; $("in-size").value = state.size; $("in-filename").value = state.filename;
     $("in-blur").value = state.blur; $("val-blur").textContent = state.blur + "px";
     $("in-imgop").value = state.imgOpacity; $("val-imgop").textContent = state.imgOpacity.toFixed(2);
     $("in-bright").value = state.brightness; $("val-bright").textContent = state.brightness.toFixed(2);
     $("in-posx").value = state.posX; $("val-posx").textContent = state.posX;
     $("in-posy").value = state.posY; $("val-posy").textContent = state.posY;
-    $("in-ov-col").value = state.ovCol;
-    $("in-ov-a").value = state.ovAlpha; $("val-ov-a").textContent = state.ovAlpha.toFixed(2);
+    $("in-ov-col").value = state.ovCol; $("in-ov-a").value = state.ovAlpha; $("val-ov-a").textContent = state.ovAlpha.toFixed(2);
     $("in-mobile-hide").checked = state.mobileHide;
-    $("in-sc0").value = state.sceneColors[0];
-    $("in-sc1").value = state.sceneColors[1];
-    $("in-sc2").value = state.sceneColors[2];
+    $("in-sc0").value = state.sceneColors[0]; $("in-sc1").value = state.sceneColors[1]; $("in-sc2").value = state.sceneColors[2];
     $("in-speed").value = state.speed; $("val-speed").textContent = state.speed.toFixed(2);
     $("in-surfop").value = state.surfaceOpacity; $("val-surfop").textContent = state.surfaceOpacity.toFixed(2);
-    $("in-corners").value = state.corners;
-    $("in-depth").value = state.depth;
-    $("in-bubble").value = state.bubble;
-    $("in-run").value = state.run;
-    $("in-ptr").checked = state.pointer;
-    $("in-sel").checked = state.select;
-    $("in-msg").checked = state.message;
-    $("in-sw").checked = state.sw;
+    $("in-corners").value = state.corners; $("in-depth").value = state.depth; $("in-bubble").value = state.bubble;
+    $("in-run").value = state.run; $("in-ptr").checked = state.pointer; $("in-sel").checked = state.select;
+    $("in-msg").checked = state.message; $("in-sw").checked = state.sw;
     document.querySelectorAll("#seg-mode button").forEach((b) => b.classList.toggle("active", b.dataset.mode === state.mode));
     $("panel-image").style.display = state.mode === "image" ? "flex" : "none";
     $("panel-liquid").style.display = state.mode === "liquid" ? "flex" : "none";
@@ -1142,77 +1042,133 @@
     const id = safeId(state.id);
     const fn = safeFilename(state.filename);
     const t = I18N[lang];
+    const win = $("mira-win");
+    win.classList.toggle("phone", pvDev === "phone");
+    win.classList.toggle("ptr-on", state.pointer);
+    win.style.setProperty("--pv-accent", state.accent);
+    win.style.setProperty("--pv-glow-a", hexRgba(state.accent, 0.72));
+    win.style.setProperty("--pv-glow-b", p.glowB);
+    win.style.setProperty("--pv-nav-bg", p.navBg);
+    win.style.color = p.colors.fg;
+    const r = state.corners === "round" ? 14 : state.corners === "sharp" ? 2 : 9;
+    const br = state.bubble === "square" ? 4 : 13;
+    if (pvDev !== "phone") win.style.borderRadius = r + "px";
 
-    // Preview background layer
+    // Wallpaper background layer (respects mobileHide on phone preview!)
     const bgImg = $("pv-bg-img");
     const bgOv = $("pv-bg-ov");
-    if (state.mode === "liquid") {
+    const hideBgOnPhone = pvDev === "phone" && state.mode === "image" && state.mobileHide;
+    if (hideBgOnPhone) {
+      bgImg.style.animation = "none"; bgImg.style.backgroundImage = "none";
+      bgImg.style.backgroundColor = p.colors.bg; bgOv.style.background = "transparent";
+    } else if (state.mode === "liquid") {
       const dur = Math.max(4, 16 - state.speed * 11).toFixed(1);
       bgImg.style.backgroundImage = `radial-gradient(circle at 22% 28%, ${state.sceneColors[1]} 0%, transparent 55%), radial-gradient(circle at 80% 72%, ${state.sceneColors[2]} 0%, transparent 55%), linear-gradient(125deg, ${state.sceneColors[0]}, ${state.sceneColors[2]}, ${state.sceneColors[0]})`;
       bgImg.style.backgroundSize = "180% 180%";
       bgImg.style.animation = state.speed > 0.01 ? `liquidDrift ${dur}s ease-in-out infinite` : "none";
-      bgImg.style.opacity = "1";
-      bgImg.style.filter = "none";
-      bgOv.style.background = "transparent";
+      bgImg.style.opacity = "1"; bgImg.style.filter = "none"; bgOv.style.background = "transparent";
     } else {
       bgImg.style.animation = "none";
+      bgImg.style.backgroundColor = p.colors.bg;
       if (previewDataUrl) {
         bgImg.style.backgroundImage = `url("${previewDataUrl}")`;
       } else {
         bgImg.style.backgroundImage = p.family === "dark"
-          ? `radial-gradient(ellipse at 35% 42%, rgba(56,224,206,0.65), transparent 55%), radial-gradient(ellipse at 72% 60%, rgba(130,92,245,0.45), transparent 58%), linear-gradient(180deg, #0b1020, #112433 65%, #0c1824)`
-          : `radial-gradient(ellipse at 52% 48%, rgba(255,212,188,0.65), transparent 55%), radial-gradient(ellipse at 20% 35%, rgba(130,218,218,0.45), transparent 55%), linear-gradient(180deg, #eef8f9, #d5ebee 68%, #e4f2f2)`;
+          ? `radial-gradient(ellipse at 32% 40%, rgba(56,224,206,0.72), transparent 52%), radial-gradient(ellipse at 70% 58%, rgba(130,92,245,0.48), transparent 56%), radial-gradient(ellipse at 12% 70%, rgba(255,176,102,0.34), transparent 38%), linear-gradient(180deg, #091022, #102438 66%, #0a1724)`
+          : `radial-gradient(ellipse at 54% 48%, rgba(255,212,188,0.68), transparent 50%), radial-gradient(ellipse at 20% 35%, rgba(130,218,218,0.48), transparent 55%), linear-gradient(180deg, #eef8f9, #d2eaee 68%, #e4f2f2)`;
       }
       bgImg.style.backgroundSize = state.size;
       bgImg.style.backgroundPosition = `${state.posX}% ${state.posY}%`;
       bgImg.style.opacity = String(state.imgOpacity);
       bgImg.style.filter = `blur(${state.blur}px) brightness(${state.brightness})`;
-      bgOv.style.background = state.ovAlpha > 0 ? hexToRgba(state.ovCol, state.ovAlpha) : "transparent";
+      bgOv.style.background = state.ovAlpha > 0 ? hexRgba(state.ovCol, state.ovAlpha) : "transparent";
     }
 
-    // Preview panels
-    const r = state.corners === "round" ? 14 : state.corners === "sharp" ? 2 : 9;
-    const br = state.bubble === "square" ? 4 : 13;
-    const frame = $("pv-frame");
-    frame.style.color = p.colors.fg;
-    frame.style.borderRadius = r + "px";
-    $("pv-rail").style.background = p.navBg;
-    $("pv-rd0").style.background = p.navOn;
-    $("pv-rd1").style.background = hexToRgba(p.colors.fg, 0.14);
-    $("pv-rd2").style.background = hexToRgba(p.colors.fg, 0.14);
-    $("pv-side").style.background = hexToRgba(p.colors.chrome, Math.max(0.2, state.surfaceOpacity * 0.85));
-    $("pv-s0").style.background = p.rowOn;
-    $("pv-s0").style.color = p.rowOnFg;
-    $("pv-hdr").style.background = hexToRgba(p.colors.bg, Math.max(0.2, state.surfaceOpacity * 0.82));
-    $("pv-body").style.background = hexToRgba(p.colors.bg, state.surfaceOpacity * 0.52);
-    $("pv-title").textContent = state.label || p.nameEn;
+    // Rail, Sidebar & Tools
+    $("m-rail").style.background = p.navBg;
+    $("m-tools").style.background = hexRgba(p.colors.chrome, Math.max(0.45, state.surfaceOpacity));
+    const activeNav = $("m-rail").querySelector(".m-nav-btn.active");
+    activeNav.style.background = p.navOn; activeNav.style.color = p.navOnFg;
+    $("m-unread").style.background = state.accent; $("m-unread").style.color = bestFg(state.accent);
 
-    const bMe = $("pv-b-me");
-    const bAi = $("pv-b-ai");
-    bMe.style.background = hexToRgba(p.bubbleOwn, Math.max(0.32, state.surfaceOpacity));
-    bMe.style.borderRadius = br + "px";
-    bAi.style.background = hexToRgba(p.bubble, Math.max(0.32, state.surfaceOpacity));
-    bAi.style.borderRadius = br + "px";
-    const sh = state.depth === "raised" ? "0 6px 18px rgba(0,0,0,0.28)" : state.depth === "flat" ? "none" : "0 2px 8px rgba(0,0,0,0.14)";
-    bMe.style.boxShadow = sh;
-    bAi.style.boxShadow = sh;
+    $("m-side").style.background = hexRgba(p.colors.chrome, Math.max(0.18, state.surfaceOpacity * 0.85));
+    $("m-search").style.background = hexRgba(p.colors.bg, Math.max(0.28, state.surfaceOpacity * 0.72));
+    $("md-0").style.background = state.accent;
+    $("md-1").style.background = p.warn;
+    $("md-2").style.background = p.ok;
+    $("md-3").style.background = p.err;
+    $("md-ai").style.background = state.accent;
 
-    const code = $("pv-code");
-    code.style.background = hexToRgba(p.termBg, Math.max(0.45, state.surfaceOpacity));
-    code.innerHTML = `<span style="color:${p.synKw}">const</span> <span style="color:${p.synFn}">theme</span> = <span style="color:${p.synSt}">"${esc(id)}"</span>; // surfaceOpacity: ${state.surfaceOpacity.toFixed(2)}`;
+    document.querySelectorAll(".m-sess").forEach((el) => {
+      const isOn = Number(el.dataset.sess) === pvSess;
+      el.style.background = isOn ? hexRgba(p.rowOn, Math.max(0.55, state.surfaceOpacity)) : "transparent";
+      el.style.color = isOn ? p.rowOnFg : p.colors.fg;
+    });
 
+    // Header & Tabs
+    $("m-hdr").style.background = hexRgba(p.colors.bg, Math.max(0.2, state.surfaceOpacity * 0.84));
+    $("pv-title").textContent = pvSess === 0 ? (state.label || p.nameEn) : [t.s0, t.s1, t.s2, t.s3][pvSess];
+    $("pv-agent").style.background = hexRgba(state.accent, 0.22);
+    $("pv-agent").style.color = obj.tokens["--accent-text"];
+    $("m-tabs").style.background = hexRgba(p.colors.chrome, 0.55);
+    $("m-tabs").querySelectorAll(".m-tab").forEach((b) => {
+      const act = (b.dataset.tab === "chat" && pvView !== "term") || (b.dataset.tab === "term" && pvView === "term");
+      b.classList.toggle("active", act);
+      b.style.background = act ? p.colors.bg : "transparent";
+    });
+
+    // Views
+    $("view-chat").style.display = pvView === "chat" ? "flex" : "none";
+    $("view-welcome").style.display = pvView === "welcome" ? "flex" : "none";
+    $("view-term").style.display = pvView === "term" ? "flex" : "none";
+    $("m-comp-wrap").style.display = pvView === "term" ? "none" : "block";
+    $("view-chat").style.background = hexRgba(p.colors.bg, state.surfaceOpacity * 0.42);
+    $("view-welcome").style.background = hexRgba(p.colors.bg, state.surfaceOpacity * 0.34);
+    $("m-conv-tex").style.display = state.mode === "image" ? "block" : "none";
+    $("m-welcome-wm").style.display = state.area === "welcome" ? "block" : "none";
+
+    // Bubbles & Code
+    const sh = state.depth === "raised" ? "0 8px 22px rgba(0,0,0,0.3)" : state.depth === "flat" ? "none" : "0 2px 10px rgba(0,0,0,0.16)";
+    $("pv-b-me").style.background = hexRgba(p.bubbleOwn, Math.max(0.32, state.surfaceOpacity));
+    $("pv-b-me").style.borderRadius = br + "px";
+    $("pv-b-me").style.boxShadow = sh;
+    $("pv-b-ai").style.background = hexRgba(p.bubble, Math.max(0.32, state.surfaceOpacity));
+    $("pv-b-ai").style.borderRadius = br + "px";
+    $("pv-b-ai").style.boxShadow = sh;
+    $("m-role-ai").textContent = `Assistant · ${state.run === "none" ? "idle" : "running (" + state.run + ")"}`;
+
+    $("pv-code").style.background = hexRgba(p.termBg, Math.max(0.55, state.surfaceOpacity));
+    $("pv-code").innerHTML =
+      `<span style="color:${p.synCmt}">// ~/.mirasim/themes/${esc(id)}.json</span>\n` +
+      `<span style="color:${p.synKw}">const</span> <span style="color:${p.synFn}">theme</span> = {\n` +
+      `  surfaceOpacity: <span style="color:${p.synNum}">${state.surfaceOpacity.toFixed(2)}</span>,\n` +
+      `  run: <span style="color:${p.synSt}">"${state.run}"</span>, pointer: <span style="color:${p.synSt}">"${state.pointer ? "light" : "none"}"</span>\n` +
+      `};`;
+
+    $("m-status-row").innerHTML = [
+      [p.ok, "✓ WCAG"], [p.info, "v6"], [p.warn, state.mode], [p.err, state.corners]
+    ].map(([c, lbl]) => `<span class="m-st-pill" style="background:${hexRgba(c, 0.16)};color:${c};">● ${lbl}</span>`).join("");
+
+    // Terminal View
+    $("view-term").style.background = hexRgba(p.termBg, Math.max(0.7, state.surfaceOpacity));
+    $("view-term").style.color = p.colors.fg;
+    $("m-term-lines").innerHTML =
+      `<div><span style="color:${p.ok}">➜</span> <span style="color:${p.info}">~/glass-mist</span> <span style="color:${p.synKw}">git status</span></div>` +
+      `<div style="opacity:.8">On branch main · working tree clean</div>` +
+      `<div style="margin-top:4px;"><span style="color:${p.ok}">➜</span> <span style="color:${p.info}">~/glass-mist</span> <span style="color:${p.synFn}">node</span> check-theme.mjs</div>` +
+      `<div style="color:${p.ok}">✓ 6 themes loaded · 0 contrast warnings</div>` +
+      `<div style="color:${p.warn}">! Copy image to ~/.mirasim/themes/assets/${esc(fn)}</div>` +
+      `<div style="margin-top:4px;"><span style="color:${p.ok}">➜</span> <span style="background:${state.accent};color:${bestFg(state.accent)};padding:0 4px;border-radius:2px;"> </span></div>`;
+    $("m-ansi-bar").innerHTML = p.ansi.map((c, i) => `<div class="m-ansi-sw" title="ansi-${i}: ${c}" style="background:${c}"></div>`).join("");
+
+    // Composer with live beam / ring glow
     const inp = $("pv-input");
-    inp.style.background = hexToRgba(p.colors.chrome, Math.max(0.4, state.surfaceOpacity));
-    inp.style.borderColor = state.run === "none" ? "rgba(255,255,255,0.12)" : state.accent;
-    inp.style.boxShadow = state.run === "beam"
-      ? `0 0 14px ${hexToRgba(state.accent, 0.45)}`
-      : state.run === "ring"
-        ? `0 0 0 2px ${hexToRgba(state.accent, 0.28)}`
-        : "none";
-    const send = $("pv-send");
-    send.style.background = state.accent;
-    send.style.color = bestFg(state.accent);
-    $("pv-welcome").style.display = state.area === "welcome" ? "block" : "none";
+    inp.className = "m-composer" + (state.run === "beam" ? " beam" : state.run === "ring" ? " ring" : "");
+    inp.style.background = hexRgba(p.colors.chrome, Math.max(0.45, state.surfaceOpacity));
+    inp.style.borderRadius = Math.max(6, r) + "px";
+    inp.style.borderColor = state.run === "none" ? "rgba(255,255,255,0.14)" : state.accent;
+    $("pv-send").style.background = state.accent; $("pv-send").style.color = bestFg(state.accent);
+    $("m-comp-mode").textContent = pvDev === "phone" ? "Mobile" : state.mode;
 
     // Contrast chips
     const pairs = [
@@ -1224,34 +1180,37 @@
       ["term", p.colors.fg, p.termBg, 4.5]
     ];
     $("contrast-row").innerHTML = pairs.map(([lbl, fg, bg, min]) => {
-      const rVal = contrastRatio(fg, bg);
-      const ok = rVal >= min;
-      return `<span class="chip ${ok ? "ok" : "warn"}">${lbl} ${rVal.toFixed(2)}:1 ${ok ? "✓" : "!"}</span>`;
+      const rv = contrastRatio(fg, bg); const ok = rv >= min;
+      return `<span class="chip ${ok ? "ok" : "warn"}">${lbl} ${rv.toFixed(2)}:1 ${ok ? "✓" : "!"}</span>`;
     }).join("");
 
-    // JSON & steps
     $("export-path").textContent = `~/.mirasim/themes/${id}.json`;
     $("json-out").textContent = JSON.stringify(obj, null, 2);
     const steps = state.mode === "image" ? t.stepsImg(id, fn) : t.stepsLiq(id);
     $("steps-list").innerHTML = steps.map((s) => `<li>${s}</li>`).join("");
   }
 
+  // Interactive pointer light inside Mira preview window
+  $("mira-win").addEventListener("mousemove", (e) => {
+    if (!state.pointer) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    $("m-ptr-glow").style.background = `radial-gradient(240px circle at ${x}px ${y}px, ${hexRgba(state.accent, 0.22)}, transparent 70%)`;
+  });
+
   function handleFile(file) {
     if (!file) return;
-    state.filename = safeFilename(file.name);
-    $("in-filename").value = state.filename;
+    state.filename = safeFilename(file.name); $("in-filename").value = state.filename;
     const reader = new FileReader();
     reader.onload = () => {
       previewDataUrl = String(reader.result || "");
-      state.mode = "image";
-      syncInputsFromState();
-      renderAll();
+      state.mode = "image"; syncInputs(); renderAll();
       toast(I18N[lang].loadedImg + file.name);
     };
     reader.readAsDataURL(file);
   }
 
-  // Bind inputs
   const bind = (id, fn) => $(id).addEventListener("input", (e) => { fn(e.target); renderAll(); });
   bind("in-id", (el) => { state.id = el.value; });
   bind("in-label", (el) => { state.label = el.value; });
@@ -1282,15 +1241,39 @@
   bind("in-sw", (el) => { state.sw = el.checked; });
 
   document.querySelectorAll("#seg-mode button").forEach((b) => {
+    b.onclick = () => { state.mode = b.dataset.mode; syncInputs(); renderAll(); };
+  });
+  document.querySelectorAll("#seg-view button").forEach((b) => {
     b.onclick = () => {
-      state.mode = b.dataset.mode;
-      syncInputsFromState();
+      pvView = b.dataset.view;
+      document.querySelectorAll("#seg-view button").forEach((x) => x.classList.toggle("active", x === b));
       renderAll();
     };
   });
+  document.querySelectorAll("#m-tabs .m-tab").forEach((b) => {
+    b.onclick = () => {
+      pvView = b.dataset.tab === "term" ? "term" : "chat";
+      document.querySelectorAll("#seg-view button").forEach((x) => x.classList.toggle("active", x.dataset.view === pvView));
+      renderAll();
+    };
+  });
+  document.querySelectorAll("#seg-dev button").forEach((b) => {
+    b.onclick = () => {
+      pvDev = b.dataset.dev;
+      document.querySelectorAll("#seg-dev button").forEach((x) => x.classList.toggle("active", x === b));
+      renderAll();
+    };
+  });
+  document.querySelectorAll(".m-sess").forEach((el) => {
+    el.onclick = () => { pvSess = Number(el.dataset.sess); renderAll(); };
+  });
+  $("btn-expand").onclick = () => {
+    expanded = !expanded;
+    $("main-grid").classList.toggle("expanded", expanded);
+    $("btn-expand").textContent = expanded ? I18N[lang].collapse : I18N[lang].expand;
+  };
 
-  const drop = $("drop-zone");
-  const fileIn = $("in-file");
+  const drop = $("drop-zone"), fileIn = $("in-file");
   drop.onclick = () => fileIn.click();
   fileIn.onchange = (e) => handleFile(e.target.files && e.target.files[0]);
   drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("drag"); };
@@ -1303,41 +1286,27 @@
     const idx = savedPresets.findIndex((x) => x.id === snap.id);
     if (idx >= 0) savedPresets[idx] = snap; else savedPresets.unshift(snap);
     savedPresets = savedPresets.slice(0, 12);
-    storageSet("presets", savedPresets);
-    renderSaved();
+    storageSet("presets", savedPresets); renderSaved();
     toast(I18N[lang].savedOk + (snap.label || snap.id));
   };
   $("btn-copy").onclick = async () => {
     const text = $("json-out").textContent;
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch (_) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
+    try { await navigator.clipboard.writeText(text); } catch (_) {
+      const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
     }
     toast(I18N[lang].copied);
   };
   $("btn-download").onclick = () => {
     const name = safeId(state.id) + ".json";
     const blob = new Blob([$("json-out").textContent + "\n"], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = name;
-    document.body.appendChild(a);
-    a.click();
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 300);
     toast(I18N[lang].downloaded + name);
   };
 
-  syncInputsFromState();
-  applyLang();
-  storageGet("presets").then((v) => {
-    if (Array.isArray(v)) { savedPresets = v; renderSaved(); }
-  }).catch(() => {});
+  syncInputs(); applyLang();
+  storageGet("presets").then((v) => { if (Array.isArray(v)) { savedPresets = v; renderSaved(); } }).catch(() => {});
 })();
 </script>
 </body>
