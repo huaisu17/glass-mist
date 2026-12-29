@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glass Mist Live · Wallpaper Studio</title>
+<style>
+  :root {
+    --bg: var(--background, #0f141f);
+    --fg: var(--foreground, #eaf2fa);
+    --muted: var(--muted-foreground, #96a8be);
+    --card: var(--card, #161d2b);
+    --line: var(--border, rgba(220, 236, 255, 0.14));
+    --brand: var(--primary, #4fd1c5);
+    --brand-fg: var(--primary-foreground, #071d1b);
+    --font: var(--font-sans, "Segoe UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif);
+    --mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .shell {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    height: 100%;
+    min-height: 100vh;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--card) 82%, transparent);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .dot-mark {
+    width: 26px; height: 26px; border-radius: 8px;
+    background: linear-gradient(135deg, #3fd4c7, #6ad2f5 55%, #8354ff);
+    flex-shrink: 0;
+    box-shadow: 0 2px 12px rgba(79, 209, 197, 0.35);
+  }
+  .title { font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .subtitle { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .btn {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--fg);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s, transform .1s;
+    white-space: nowrap;
+  }
+  .btn:hover { border-color: color-mix(in srgb, var(--brand) 60%, var(--line)); }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary {
+    background: var(--brand);
+    color: var(--brand-fg);
+    border-color: transparent;
+  }
+  .btn.primary:hover { filter: brightness(1.06); }
+  .btn.sm { padding: 4px 8px; font-size: 11.5px; }
+  .main {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    min-height: 0;
+    overflow: hidden;
+  }
+  @media (max-width: 860px) {
+    .main { grid-template-columns: 1fr; overflow-y: auto; }
+    .controls { border-right: none; border-bottom: 1px solid var(--line); overflow: visible; }
+  }
+  .controls {
+    border-right: 1px solid var(--line);
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .stage {
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .sec-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .preset-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+  .preset-btn {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 9px;
+    padding: 7px 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-family: inherit;
+    text-align: left;
+  }
+  .preset-btn.active {
+    border-color: var(--brand);
+    background: color-mix(in srgb, var(--brand) 14%, transparent);
+  }
+  .swatch {
+    width: 18px; height: 18px; border-radius: 6px; flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .row label { font-size: 12px; color: var(--fg); white-space: nowrap; }
+  .val { font-family: var(--mono); font-size: 11px; color: var(--muted); min-width: 44px; text-align: right; }
+  input[type="text"], input[type="number"], select {
+    background: color-mix(in srgb, var(--bg) 70%, var(--card));
+    color: var(--fg);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 5px 8px;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    width: 100%;
+  }
+  input[type="text"]:focus, select:focus { border-color: var(--brand); }
+  input[type="range"] { flex: 1; accent-color: var(--brand); }
+  input[type="color"] {
+    width: 32px; height: 24px; padding: 1px; border-radius: 6px;
+    border: 1px solid var(--line); background: transparent; cursor: pointer;
+  }
+  .seg {
+    display: inline-flex;
+    background: color-mix(in srgb, var(--bg) 70%, var(--card));
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .seg button {
+    border: none; background: transparent; color: var(--muted);
+    font-family: inherit; font-size: 11.5px; font-weight: 600;
+    padding: 4px 9px; border-radius: 6px; cursor: pointer;
+  }
+  .seg button.active { background: var(--brand); color: var(--brand-fg); }
+  .drop {
+    border: 1.5px dashed color-mix(in srgb, var(--brand) 48%, var(--line));
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    cursor: pointer;
+    background: color-mix(in srgb, var(--brand) 5%, transparent);
+    transition: border-color .15s, background .15s;
+  }
+  .drop.drag { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 14%, transparent); }
+  .drop small { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 60%, var(--card));
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 11px;
+    font-family: var(--mono);
+    cursor: default;
+  }
+  .chip.ok { color: #6be2a5; border-color: rgba(107, 226, 165, 0.35); }
+  .chip.warn { color: #f6c873; border-color: rgba(246, 200, 115, 0.4); }
+  .preview-frame {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    min-height: 330px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+    display: grid;
+    grid-template-columns: 52px 150px 1fr;
+  }
+  @media (max-width: 640px) {
+    .preview-frame { grid-template-columns: 1fr; min-height: 290px; }
+    .pv-rail, .pv-side { display: none; }
+  }
+  .pv-bg-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .pv-bg-img {
+    position: absolute;
+    inset: 0;
+    background-position: 50% 50%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    transform: scale(1.02);
+  }
+  .pv-bg-overlay { position: absolute; inset: 0; }
+  @keyframes liquidDrift {
+    0% { background-position: 0% 45%; }
+    50% { background-position: 100% 55%; }
+    100% { background-position: 0% 45%; }
+  }
+  .pv-rail, .pv-side, .pv-chat { position: relative; z-index: 1; }
+  .pv-rail {
+    display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .pv-rail-dot { width: 26px; height: 26px; border-radius: 8px; opacity: 0.72; }
+  .pv-side {
+    padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .pv-side-item { padding: 7px 9px; font-size: 11.5px; border-radius: 8px; }
+  .pv-chat { display: flex; flex-direction: column; min-width: 0; }
+  .pv-hdr {
+    padding: 10px 14px; font-weight: 700; font-size: 12.5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .pv-body { flex: 1; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .pv-bub { max-width: 82%; padding: 9px 12px; font-size: 12px; line-height: 1.45; }
+  .pv-bub.me { align-self: flex-end; }
+  .pv-code {
+    padding: 9px 11px; border-radius: 9px; font-family: var(--mono); font-size: 11px;
+    line-height: 1.5; overflow: hidden;
+  }
+  .pv-input {
+    margin: 0 14px 12px; padding: 8px 11px; border-radius: 10px; font-size: 11.5px;
+    display: flex; align-items: center; justify-content: space-between;
+    border: 1.5px solid transparent;
+  }
+  .pv-welcome {
+    position: absolute; right: 14px; bottom: 54px; font-size: 10px; opacity: 0.4;
+    padding: 4px 8px; border-radius: 999px; border: 1px dashed currentColor;
+  }
+  pre.json-out {
+    margin: 0; padding: 12px; border-radius: 10px;
+    background: color-mix(in srgb, var(--bg) 82%, #000);
+    border: 1px solid var(--line);
+    color: var(--fg); font-family: var(--mono); font-size: 11px;
+    max-height: 220px; overflow: auto; white-space: pre;
+  }
+  .steps { margin: 0; padding-left: 18px; color: var(--muted); font-size: 12px; display: flex; flex-direction: column; gap: 4px; }
+  .steps code { font-family: var(--mono); color: var(--fg); background: color-mix(in srgb, var(--bg) 65%, var(--card)); padding: 1px 5px; border-radius: 4px; }
+  .saved-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .saved-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 60%, var(--card)); font-size: 11.5px;
+  }
+  .saved-pill button { border: none; background: transparent; color: var(--fg); cursor: pointer; padding: 0; font: inherit; }
+  .saved-pill .del { color: var(--muted); }
+  .toast {
+    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+    background: #102027; color: #e9fbfa; border: 1px solid rgba(79, 209, 197, 0.55);
+    padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    opacity: 0; pointer-events: none; transition: opacity .18s; z-index: 99;
+  }
+  .toast.show { opacity: 1; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .colors-3 { display: flex; align-items: center; gap: 8px; }
+  .hint { font-size: 11px; color: var(--muted); margin: 0; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="title-wrap">
+      <div class="dot-mark"></div>
+      <div>
+        <div class="title" id="t-title">Glass Mist Live · 壁纸工坊</div>
+        <div class="subtitle" id="t-sub">纯沙箱调图 · 零权限 · 一键导出 Mira v6 主题 JSON</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn sm" id="btn-lang">EN / 中</button>
+      <button class="btn sm" id="btn-save">保存预设</button>
+      <button class="btn sm" id="btn-copy">复制 JSON</button>
+      <button class="btn primary sm" id="btn-download">导出主题 JSON</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <aside class="controls">
+      <section class="section">
+        <div class="sec-title"><span id="t-base">基础配色预设</span></div>
+        <div class="preset-grid" id="preset-grid"></div>
+      </section>
+
+      <section class="section">
+        <div class="sec-title"><span id="t-identity">主题信息</span></div>
+        <div class="two-col">
+          <div>
+            <label class="hint" id="t-lbl-id">文件名 ID</label>
+            <input type="text" id="in-id" value="my-glass-mist" maxlength="64">
+          </div>
+          <div>
+            <label class="hint" id="t-lbl-name">显示名称</label>
+            <input type="text" id="in-label" value="My Glass Mist" maxlength="40">
+          </div>
+        </div>
+        <div class="row">
+          <label id="t-lbl-accent">强调色</label>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <input type="color" id="in-accent">
+            <span class="val" id="val-accent"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sec-title"><span id="t-bgmode">背景模式</span></div>
+        <div class="seg" id="seg-mode">
+          <button data-mode="image" class="active" id="t-mode-img">自定义图片</button>
+          <button data-mode="liquid" id="t-mode-liq">GPU 液态</button>
+        </div>
+
+        <div id="panel-image" style="display:flex;flex-direction:column;gap:8px;">
+          <input type="file" id="in-file" accept="image/png,image/jpeg,image/webp,image/apng" style="display:none">
+          <div class="drop" id="drop-zone">
+            <strong id="t-drop-title">点击或拖拽本地图片到此处</strong>
+            <small id="t-drop-sub">支持 PNG / JPEG / WebP / 动态 WebP（仅本地预览，绝不上传）</small>
+          </div>
+          <div class="two-col">
+            <div>
+              <label class="hint" id="t-lbl-area">作用区域</label>
+              <select id="in-area">
+                <option value="window">window</option>
+                <option value="workbench">workbench</option>
+                <option value="conversation">conversation</option>
+                <option value="sidebar">sidebar</option>
+              </select>
+            </div>
+            <div>
+              <label class="hint" id="t-lbl-size">填充方式</label>
+              <select id="in-size">
+                <option value="cover">cover</option>
+                <option value="contain">contain</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="hint" id="t-lbl-src">导出文件名（放入 themes/assets/）</label>
+            <input type="text" id="in-filename" value="my-wallpaper.webp">
+          </div>
+          <div class="row">
+            <label id="t-lbl-blur">模糊 blur</label>
+            <input type="range" id="in-blur" min="0" max="40" step="1" value="0">
+            <span class="val" id="val-blur">0px</span>
+          </div>
+          <div class="row">
+            <label id="t-lbl-imgop">图不透明</label>
+            <input type="range" id="in-imgop" min="0.1" max="1" step="0.02" value="0.96">
+            <span class="val" id="val-imgop">0.96</span>
+          </div>
+          <div class="row">
+            <label id="t-lbl-bright">亮度</label>
+            <input type="range" id="in-bright" min="0.3" max="1.8" step="0.05" value="1">
+            <span class="val" id="val-bright">1.00</span>
+          </div>
+          <div class="two-col">
+            <div class="row" style="gap:4px;">
+              <label class="hint">X</label>
+              <input type="range" id="in-posx" min="0" max="100" step="1" value="50">
+              <span class="val" id="val-posx" style="min-width:30px;">50</span>
+            </div>
+            <div class="row" style="gap:4px;">
+              <label class="hint">Y</label>
+              <input type="range" id="in-posy" min="0" max="100" step="1" value="50">
+              <span class="val" id="val-posy" style="min-width:30px;">50</span>
+            </div>
+          </div>
+          <div class="row">
+            <label id="t-lbl-overlay">叠色遮罩</label>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <input type="color" id="in-ov-col" value="#0a1220">
+              <input type="range" id="in-ov-a" min="0" max="0.75" step="0.05" value="0" style="width:90px;">
+              <span class="val" id="val-ov-a" style="min-width:32px;">0.00</span>
+            </div>
+          </div>
+          <div class="row">
+            <label id="t-lbl-mobile">手机端隐藏动图/背景</label>
+            <input type="checkbox" id="in-mobile-hide">
+          </div>
+        </div>
+
+        <div id="panel-liquid" style="display:none;flex-direction:column;gap:8px;">
+          <div class="row">
+            <label id="t-lbl-scol">液态三色</label>
+            <div class="colors-3">
+              <input type="color" id="in-sc0">
+              <input type="color" id="in-sc1">
+              <input type="color" id="in-sc2">
+            </div>
+          </div>
+          <div class="row">
+            <label id="t-lbl-speed">流动速度</label>
+            <input type="range" id="in-speed" min="0" max="1" step="0.02" value="0.38">
+            <span class="val" id="val-speed">0.38</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sec-title"><span id="t-glass">玻璃质感与风格</span></div>
+        <div class="row">
+          <label id="t-lbl-surfop">面板不透明度</label>
+          <input type="range" id="in-surfop" min="0.1" max="1" step="0.02" value="0.65">
+          <span class="val" id="val-surfop">0.65</span>
+        </div>
+        <div class="row">
+          <label id="t-lbl-corners">圆角</label>
+          <select id="in-corners" style="width:120px;">
+            <option value="round">round</option>
+            <option value="standard">standard</option>
+            <option value="sharp">sharp</option>
+          </select>
+        </div>
+        <div class="row">
+          <label id="t-lbl-depth">层次</label>
+          <select id="in-depth" style="width:120px;">
+            <option value="standard">standard</option>
+            <option value="flat">flat</option>
+            <option value="raised">raised</option>
+          </select>
+        </div>
+        <div class="row">
+          <label id="t-lbl-bubble">气泡形状</label>
+          <select id="in-bubble" style="width:120px;">
+            <option value="round">round</option>
+            <option value="square">square</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sec-title"><span id="t-motion">原生交互动效</span></div>
+        <div class="row">
+          <label id="t-lbl-run">运行光效</label>
+          <select id="in-run" style="width:120px;">
+            <option value="beam">beam</option>
+            <option value="ring">ring</option>
+            <option value="none">none</option>
+          </select>
+        </div>
+        <div class="row"><label id="t-lbl-ptr">鼠标边缘光 pointer: light</label><input type="checkbox" id="in-ptr" checked></div>
+        <div class="row"><label id="t-lbl-sel">液态选中 select: liquid</label><input type="checkbox" id="in-sel" checked></div>
+        <div class="row"><label id="t-lbl-msg">消息浮起 message: rise</label><input type="checkbox" id="in-msg" checked></div>
+        <div class="row"><label id="t-lbl-sw">扩散切换 switch: reveal</label><input type="checkbox" id="in-sw" checked></div>
+      </section>
+
+      <section class="section" id="sec-saved" style="display:none;">
+        <div class="sec-title"><span id="t-saved">已保存预设</span></div>
+        <div class="saved-list" id="saved-list"></div>
+      </section>
+    </aside>
+
+    <section class="stage">
+      <div class="preview-frame" id="pv-frame">
+        <div class="pv-bg-layer">
+          <div class="pv-bg-img" id="pv-bg-img"></div>
+          <div class="pv-bg-overlay" id="pv-bg-ov"></div>
+        </div>
+        <div class="pv-rail" id="pv-rail">
+          <div class="pv-rail-dot" id="pv-rd0"></div>
+          <div class="pv-rail-dot" id="pv-rd1"></div>
+          <div class="pv-rail-dot" id="pv-rd2"></div>
+        </div>
+        <div class="pv-side" id="pv-side">
+          <div class="pv-side-item" id="pv-s0">Aurora Drift</div>
+          <div class="pv-side-item" id="pv-s1">Mist Ripple</div>
+          <div class="pv-side-item" id="pv-s2">Studio</div>
+        </div>
+        <div class="pv-chat" id="pv-chat">
+          <div class="pv-hdr" id="pv-hdr">
+            <span id="pv-title">My Glass Mist</span>
+            <span style="font-size:11px;opacity:.75;" id="pv-badge">Live preview</span>
+          </div>
+          <div class="pv-body" id="pv-body">
+            <div class="pv-bub me" id="pv-b-me">把这张极光湖景调成半透明毛玻璃背景，文字要清晰。</div>
+            <div class="pv-bub" id="pv-b-ai">已应用自定义背景与玻璃面板，对比度达标，点击右上角即可导出 Mira v6 主题 JSON。</div>
+            <div class="pv-code" id="pv-code"></div>
+          </div>
+          <div class="pv-welcome" id="pv-welcome">welcome area</div>
+          <div class="pv-input" id="pv-input">
+            <span style="opacity:.65;" id="pv-ph">输入消息…</span>
+            <span id="pv-send" style="padding:3px 10px;border-radius:7px;font-weight:700;font-size:11px;">Send</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="sec-title"><span id="t-contrast">WCAG 对比度自检</span></div>
+        <div class="chip-row" id="contrast-row"></div>
+      </section>
+
+      <section class="section">
+        <div class="sec-title">
+          <span id="t-export-title">生成的 Mira v6 主题 JSON</span>
+          <span class="hint" id="export-path">~/.mirasim/themes/my-glass-mist.json</span>
+        </div>
+        <pre class="json-out" id="json-out"></pre>
+        <ol class="steps" id="steps-list"></ol>
+      </section>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const PRESETS = [
+    {
+      key: "aurora-live",
+      nameZh: "极光流影 · 深色",
+      nameEn: "Aurora Drift · Dark",
+      family: "dark",
+      colors: { bg: "#141824", chrome: "#0f131d", fg: "#eef2ff", accent: "#6ad2f5" },
+      surfaceOpacity: 0.62,
+      run: "beam",
+      scene: ["#0d101b", "#5fd0f5", "#48358a"],
+      speed: 0.38,
+      sidebar: "rgba(11, 16, 28, 0.56)",
+      header: "rgba(16, 22, 36, 0.64)",
+      bubble: "#1b2030",
+      bubbleOwn: "#23304c",
+      navBg: "#0b0e17",
+      navOn: "#283959",
+      termBg: "#10141f",
+      synKw: "#c7a6ff",
+      synFn: "#7ed3f7",
+      synSt: "#9be0b5",
+      primary: "#6ad2f5",
+      primaryFg: "#0b1a24",
+      accentText: "#92e0fa",
+      accentFg: "#0b1a24",
+      fg4: "#aab6d9",
+      fg5: "#9aa7cc",
+      fgFaint: "#8795bc",
+      glowA: "rgba(106, 210, 245, 0.86)",
+      glowB: "rgba(167, 139, 250, 0.64)",
+      rowOn: "#283959",
+      rowOnFg: "#a2e5fb"
+    },
+    {
+      key: "ripple-live",
+      nameZh: "晴雾涟漪 · 浅色",
+      nameEn: "Mist Ripple · Light",
+      family: "light",
+      colors: { bg: "#f3f9f9", chrome: "#e8f3f3", fg: "#122427", accent: "#0c7f75" },
+      surfaceOpacity: 0.68,
+      run: "ring",
+      scene: ["#eaf5f5", "#43cfc4", "#8fdbe6"],
+      speed: 0.30,
+      sidebar: "rgba(232, 244, 244, 0.64)",
+      header: "rgba(243, 250, 250, 0.68)",
+      bubble: "#edf6f6",
+      bubbleOwn: "#dcf1ef",
+      navBg: "#dcebeb",
+      navOn: "#c8e9e5",
+      termBg: "#ecf5f5",
+      synKw: "#8d3478",
+      synFn: "#155d8f",
+      synSt: "#246e48",
+      primary: "#0c7c73",
+      primaryFg: "#f5fffe",
+      accentText: "#0a6b63",
+      accentFg: "#f6fffe",
+      fg4: "#3d5b61",
+      fg5: "#47666c",
+      fgFaint: "#526f75",
+      glowA: "rgba(12, 170, 158, 0.72)",
+      glowB: "rgba(80, 198, 224, 0.56)",
+      rowOn: "#ccebe7",
+      rowOnFg: "#085750"
+    },
+    {
+      key: "abyss",
+      nameZh: "玄潮 · 深色",
+      nameEn: "Deep Tide · Dark",
+      family: "dark",
+      colors: { bg: "#111b20", chrome: "#0d1519", fg: "#e8f6f6", accent: "#4fd1c5" },
+      surfaceOpacity: 0.74,
+      run: "beam",
+      scene: ["#0a1318", "#3fd4c7", "#145369"],
+      speed: 0.36,
+      sidebar: "rgba(11, 20, 25, 0.64)",
+      header: "rgba(17, 27, 32, 0.72)",
+      bubble: "#17242b",
+      bubbleOwn: "#193b3f",
+      navBg: "#0a1114",
+      navOn: "#1f494d",
+      termBg: "#0e171c",
+      synKw: "#e8a0d5",
+      synFn: "#86cdf7",
+      synSt: "#9fdba2",
+      primary: "#4fd1c5",
+      primaryFg: "#08201e",
+      accentText: "#7ae9df",
+      accentFg: "#08201e",
+      fg4: "#a4c2c5",
+      fg5: "#95b5b9",
+      fgFaint: "#80a3a8",
+      glowA: "rgba(79, 209, 197, 0.85)",
+      glowB: "rgba(103, 220, 231, 0.62)",
+      rowOn: "#1f494d",
+      rowOnFg: "#8cf2e8"
+    },
+    {
+      key: "glaze",
+      nameZh: "琉璃 · 浅色",
+      nameEn: "Pearl Glaze · Light",
+      family: "light",
+      colors: { bg: "#f6f7fc", chrome: "#eceff8", fg: "#1a1f36", accent: "#4361ee" },
+      surfaceOpacity: 0.80,
+      run: "ring",
+      scene: ["#eef1fb", "#6f8df7", "#bfa8ff"],
+      speed: 0.30,
+      sidebar: "rgba(236, 239, 248, 0.72)",
+      header: "rgba(246, 247, 252, 0.74)",
+      bubble: "#f1f3fa",
+      bubbleOwn: "#e2e7fb",
+      navBg: "#e1e5f2",
+      navOn: "#d4dcfa",
+      termBg: "#eff2fa",
+      synKw: "#7c32a8",
+      synFn: "#2751a8",
+      synSt: "#236b54",
+      primary: "#3a54d1",
+      primaryFg: "#f8faff",
+      accentText: "#2f47b8",
+      accentFg: "#f7f9ff",
+      fg4: "#485175",
+      fg5: "#525b80",
+      fgFaint: "#5c6487",
+      glowA: "rgba(67, 97, 238, 0.70)",
+      glowB: "rgba(148, 120, 245, 0.54)",
+      rowOn: "#d8e0fa",
+      rowOnFg: "#243a9e"
+    }
+  ];
+
+  const I18N = {
+    zh: {
+      title: "Glass Mist Live · 壁纸工坊",
+      sub: "纯沙箱调图 · 零权限 · 一键导出 Mira v6 主题 JSON",
+      save: "保存预设",
+      copy: "复制 JSON",
+      download: "导出主题 JSON",
+      base: "基础配色预设",
+      identity: "主题信息",
+      id: "文件名 ID",
+      name: "显示名称",
+      accent: "强调色",
+      bgmode: "背景模式",
+      modeImg: "自定义图片",
+      modeLiq: "GPU 液态",
+      dropTitle: "点击或拖拽本地图片到此处",
+      dropSub: "支持 PNG / JPEG / WebP / 动态 WebP（仅本地预览，绝不上传）",
+      area: "作用区域",
+      size: "填充方式",
+      src: "导出文件名（放入 themes/assets/）",
+      blur: "模糊 blur",
+      imgop: "图不透明",
+      bright: "亮度",
+      overlay: "叠色遮罩",
+      mobile: "手机端隐藏背景图",
+      scol: "液态三色",
+      speed: "流动速度",
+      glass: "玻璃质感与风格",
+      surfop: "面板不透明度",
+      corners: "圆角",
+      depth: "层次",
+      bubble: "气泡形状",
+      motion: "原生交互动效",
+      run: "运行光效",
+      ptr: "鼠标边缘光 pointer: light",
+      sel: "液态选中 select: liquid",
+      msg: "消息浮起 message: rise",
+      sw: "扩散切换 switch: reveal",
+      saved: "已保存预设",
+      contrast: "WCAG 对比度自检",
+      exportTitle: "生成的 Mira v6 主题 JSON",
+      liveBadge: "实时预览",
+      bMe: "把这张壁纸调成半透明毛玻璃背景，文字要清晰。",
+      bAi: "已应用自定义参数与对比度校验，点击右上角即可导出 Mira v6 主题 JSON。",
+      ph: "输入消息…",
+      copied: "已复制主题 JSON",
+      downloaded: "已导出 ",
+      savedOk: "已保存预设：",
+      loadedImg: "已载入本地预览图：",
+      stepsImg: (id, fn) => [
+        `把导出文件放到 <code>~/.mirasim/themes/${id}.json</code>（Windows 为 <code>%USERPROFILE%\\.mirasim\\themes\\${id}.json</code>）。`,
+        `把你选的原始图片复制到 <code>~/.mirasim/themes/assets/${fn}</code>（纯沙箱无权代写磁盘）。`,
+        `回到 Mira <strong>设置 › 外观与语言</strong>，直接选中你的新主题即可热重载生效！`
+      ],
+      stepsLiq: (id) => [
+        `把导出文件放到 <code>~/.mirasim/themes/${id}.json</code>（Windows 为 <code>%USERPROFILE%\\.mirasim\\themes\\${id}.json</code>）。`,
+        `GPU 液态模式无需额外图片文件，保存后 Mira 立即热重载生效！`
+      ]
+    },
+    en: {
+      title: "Glass Mist Live · Wallpaper Studio",
+      sub: "Pure sandbox · Zero permissions · Export Mira v6 theme JSON",
+      save: "Save preset",
+      copy: "Copy JSON",
+      download: "Export JSON",
+      base: "Base palette",
+      identity: "Theme identity",
+      id: "File ID",
+      name: "Label",
+      accent: "Accent",
+      bgmode: "Background mode",
+      modeImg: "Custom image",
+      modeLiq: "GPU liquid",
+      dropTitle: "Click or drop a local image here",
+      dropSub: "PNG / JPEG / WebP / animated WebP (local preview only, never uploaded)",
+      area: "Area",
+      size: "Size",
+      src: "Image filename (put in themes/assets/)",
+      blur: "Blur",
+      imgop: "Image opacity",
+      bright: "Brightness",
+      overlay: "Overlay wash",
+      mobile: "Hide image on mobile",
+      scol: "Liquid colors",
+      speed: "Flow speed",
+      glass: "Glass & style",
+      surfop: "Surface opacity",
+      corners: "Corners",
+      depth: "Depth",
+      bubble: "Bubbles",
+      motion: "Native motion effects",
+      run: "Run glow",
+      ptr: "Pointer light (pointer: light)",
+      sel: "Fluid selection (select: liquid)",
+      msg: "Message rise (message: rise)",
+      sw: "Theme reveal (switch: reveal)",
+      saved: "Saved presets",
+      contrast: "WCAG contrast check",
+      exportTitle: "Generated Mira v6 theme JSON",
+      liveBadge: "Live preview",
+      bMe: "Make this wallpaper a translucent glass theme with crisp text.",
+      bAi: "Parameters and contrast checked. Click Export JSON to save a Mira v6 theme.",
+      ph: "Type a message…",
+      copied: "Theme JSON copied",
+      downloaded: "Exported ",
+      savedOk: "Saved preset: ",
+      loadedImg: "Loaded local preview: ",
+      stepsImg: (id, fn) => [
+        `Save the exported file to <code>~/.mirasim/themes/${id}.json</code>.`,
+        `Copy your original image into <code>~/.mirasim/themes/assets/${fn}</code> (sandbox cannot write disk).`,
+        `Open Mira <strong>Settings › Appearance</strong> and pick your new theme — hot-reloads instantly!`
+      ],
+      stepsLiq: (id) => [
+        `Save the exported file to <code>~/.mirasim/themes/${id}.json</code>.`,
+        `GPU liquid mode needs no image file — Mira hot-reloads it immediately!`
+      ]
+    }
+  };
+
+  let lang = (navigator.language || "zh").toLowerCase().startsWith("zh") ? "zh" : "en";
+  let previewDataUrl = "";
+  let savedPresets = [];
+  const state = {
+    presetKey: "aurora-live",
+    mode: "image",
+    id: "my-glass-mist",
+    label: "My Glass Mist",
+    accent: "#6ad2f5",
+    area: "window",
+    size: "cover",
+    filename: "my-wallpaper.webp",
+    blur: 0,
+    imgOpacity: 0.96,
+    brightness: 1,
+    posX: 50,
+    posY: 50,
+    ovCol: "#0a1220",
+    ovAlpha: 0,
+    mobileHide: false,
+    sceneColors: ["#0d101b", "#5fd0f5", "#48358a"],
+    speed: 0.38,
+    surfaceOpacity: 0.62,
+    corners: "round",
+    depth: "standard",
+    bubble: "round",
+    run: "beam",
+    pointer: true,
+    select: true,
+    message: true,
+    sw: true
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function toast(msg) {
+    try {
+      if (window.space && space.ui && typeof space.ui.toast === "function") {
+        space.ui.toast(msg);
+      }
+    } catch (_) {}
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  function storageGet(key) {
+    try {
+      if (window.space && space.storage && typeof space.storage.get === "function") {
+        return space.storage.get(key);
+      }
+    } catch (_) {}
+    try {
+      const raw = localStorage.getItem("glass_mist_studio:" + key);
+      return Promise.resolve(raw ? JSON.parse(raw) : null);
+    } catch (_) {
+      return Promise.resolve(null);
+    }
+  }
+  function storageSet(key, val) {
+    try {
+      if (window.space && space.storage && typeof space.storage.set === "function") {
+        return space.storage.set(key, val);
+      }
+    } catch (_) {}
+    try { localStorage.setItem("glass_mist_studio:" + key, JSON.stringify(val)); } catch (_) {}
+    return Promise.resolve();
+  }
+
+  function safeId(raw) {
+    let s = (raw || "").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "");
+    if (!s) s = "my-glass-mist";
+    if (!/^[a-z0-9]/.test(s)) s = "t-" + s;
+    return s.slice(0, 64);
+  }
+  function safeFilename(raw) {
+    const clean = (raw || "my-wallpaper.webp").replace(/[\\/]+/g, "").replace(/\.\./g, "").trim();
+    return clean || "my-wallpaper.webp";
+  }
+  function hexToRgba(hex, a) {
+    const h = hex.replace("#", "");
+    const r = parseInt(h.slice(0, 2), 16) || 0;
+    const g = parseInt(h.slice(2, 4), 16) || 0;
+    const b = parseInt(h.slice(4, 6), 16) || 0;
+    return `rgba(${r}, ${g}, ${b}, ${a})`;
+  }
+  function hexToRrggbbaa(hex, a) {
+    const h = hex.replace("#", "").padEnd(6, "0").slice(0, 6);
+    const aa = Math.round(Math.max(0, Math.min(1, a)) * 255).toString(16).padStart(2, "0");
+    return `#${h}${aa}`;
+  }
+  function relLum(hex) {
+    const h = hex.replace("#", "");
+    const ch = [0, 2, 4].map((i) => {
+      const c = parseInt(h.slice(i, i + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+  }
+  function contrastRatio(c1, c2) {
+    const l1 = relLum(c1), l2 = relLum(c2);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+  function bestFg(hex) {
+    return contrastRatio("#ffffff", hex) >= contrastRatio("#0c1418", hex) ? "#f6fbff" : "#0b1a20";
+  }
+  function activePreset() {
+    return PRESETS.find((p) => p.key === state.presetKey) || PRESETS[0];
+  }
+
+  function buildThemeObject() {
+    const p = activePreset();
+    const accFg = bestFg(state.accent);
+    const tokens = {
+      "--surface-0": p.colors.bg,
+      "--surface-1": p.colors.chrome,
+      "--th-window": "transparent",
+      "--th-sidebar": p.sidebar,
+      "--th-header": p.header,
+      "--th-fg": p.colors.fg,
+      "--th-fg-4": p.fg4,
+      "--th-fg-5": p.fg5,
+      "--th-fg-faint": p.fgFaint,
+      "--accent": state.accent,
+      "--accent-text": p.family === "dark" ? state.accent : p.accentText,
+      "--accent-fg": accFg,
+      "--brand-glow-a": hexToRgba(state.accent, p.family === "dark" ? 0.86 : 0.72),
+      "--brand-glow-b": p.glowB,
+      "--th-primary": state.accent,
+      "--th-primary-fg": accFg,
+      "--th-bubble": p.bubble,
+      "--th-bubble-own": p.bubbleOwn,
+      "--th-nav-bg": p.navBg,
+      "--th-nav-on": p.navOn,
+      "--th-row-on": p.rowOn,
+      "--th-row-on-fg": p.rowOnFg,
+      "--term-bg": p.termBg,
+      "--term-fg": p.colors.fg
+    };
+    const motion = {};
+    if (state.mode === "liquid") {
+      motion.scene = {
+        preset: "liquid",
+        colors: [...state.sceneColors],
+        speed: Number(state.speed.toFixed(2))
+      };
+    }
+    motion.run = state.run;
+    if (state.pointer) motion.pointer = "light";
+    if (state.select) motion.select = "liquid";
+    if (state.message) motion.message = "rise";
+    if (state.sw) motion.switch = "reveal";
+
+    const out = {
+      label: (state.label || p.nameEn).slice(0, 40),
+      family: p.family,
+      colors: {
+        bg: p.colors.bg,
+        chrome: p.colors.chrome,
+        fg: p.colors.fg,
+        accent: state.accent
+      },
+      style: {
+        corners: state.corners,
+        depth: state.depth,
+        bubble: state.bubble
+      },
+      tokens,
+      motion,
+      surfaceOpacity: Number(state.surfaceOpacity.toFixed(2))
+    };
+    if (state.mode === "image") {
+      const img = {
+        area: state.area,
+        source: "assets/" + safeFilename(state.filename),
+        size: state.size,
+        position: [state.posX, state.posY],
+        opacity: Number(state.imgOpacity.toFixed(2)),
+        brightness: Number(state.brightness.toFixed(2))
+      };
+      if (state.blur > 0) img.blur = state.blur;
+      if (state.ovAlpha > 0) img.overlay = hexToRrggbbaa(state.ovCol, state.ovAlpha);
+      if (state.mobileHide) img.mobile = { hidden: true };
+      out.images = [img];
+    }
+    return out;
+  }
+
+  function renderPresetButtons() {
+    const grid = $("preset-grid");
+    grid.innerHTML = "";
+    for (const p of PRESETS) {
+      const btn = document.createElement("button");
+      btn.className = "preset-btn" + (state.presetKey === p.key ? " active" : "");
+      btn.innerHTML = `<span class="swatch" style="background:linear-gradient(135deg,${p.colors.bg},${p.colors.accent})"></span><span>${esc(lang === "zh" ? p.nameZh : p.nameEn)}</span>`;
+      btn.onclick = () => {
+        state.presetKey = p.key;
+        state.accent = p.colors.accent;
+        state.surfaceOpacity = p.surfaceOpacity;
+        state.run = p.run;
+        state.sceneColors = [...p.scene];
+        state.speed = p.speed;
+        syncInputsFromState();
+        renderPresetButtons();
+        renderAll();
+      };
+      grid.appendChild(btn);
+    }
+  }
+
+  function renderSaved() {
+    const sec = $("sec-saved");
+    const box = $("saved-list");
+    if (!savedPresets.length) { sec.style.display = "none"; return; }
+    sec.style.display = "flex";
+    box.innerHTML = "";
+    savedPresets.forEach((sp, i) => {
+      const pill = document.createElement("span");
+      pill.className = "saved-pill";
+      const load = document.createElement("button");
+      load.textContent = sp.label || sp.id;
+      load.onclick = () => {
+        Object.assign(state, sp);
+        syncInputsFromState();
+        renderPresetButtons();
+        renderAll();
+        toast((lang === "zh" ? "已载入：" : "Loaded: ") + (sp.label || sp.id));
+      };
+      const del = document.createElement("button");
+      del.className = "del";
+      del.textContent = "×";
+      del.onclick = () => {
+        savedPresets.splice(i, 1);
+        storageSet("presets", savedPresets);
+        renderSaved();
+      };
+      pill.appendChild(load);
+      pill.appendChild(del);
+      box.appendChild(pill);
+    });
+  }
+
+  function applyLang() {
+    const t = I18N[lang];
+    $("t-title").textContent = t.title;
+    $("t-sub").textContent = t.sub;
+    $("btn-save").textContent = t.save;
+    $("btn-copy").textContent = t.copy;
+    $("btn-download").textContent = t.download;
+    $("t-base").textContent = t.base;
+    $("t-identity").textContent = t.identity;
+    $("t-lbl-id").textContent = t.id;
+    $("t-lbl-name").textContent = t.name;
+    $("t-lbl-accent").textContent = t.accent;
+    $("t-bgmode").textContent = t.bgmode;
+    $("t-mode-img").textContent = t.modeImg;
+    $("t-mode-liq").textContent = t.modeLiq;
+    $("t-drop-title").textContent = t.dropTitle;
+    $("t-drop-sub").textContent = t.dropSub;
+    $("t-lbl-area").textContent = t.area;
+    $("t-lbl-size").textContent = t.size;
+    $("t-lbl-src").textContent = t.src;
+    $("t-lbl-blur").textContent = t.blur;
+    $("t-lbl-imgop").textContent = t.imgop;
+    $("t-lbl-bright").textContent = t.bright;
+    $("t-lbl-overlay").textContent = t.overlay;
+    $("t-lbl-mobile").textContent = t.mobile;
+    $("t-lbl-scol").textContent = t.scol;
+    $("t-lbl-speed").textContent = t.speed;
+    $("t-glass").textContent = t.glass;
+    $("t-lbl-surfop").textContent = t.surfop;
+    $("t-lbl-corners").textContent = t.corners;
+    $("t-lbl-depth").textContent = t.depth;
+    $("t-lbl-bubble").textContent = t.bubble;
+    $("t-motion").textContent = t.motion;
+    $("t-lbl-run").textContent = t.run;
+    $("t-lbl-ptr").textContent = t.ptr;
+    $("t-lbl-sel").textContent = t.sel;
+    $("t-lbl-msg").textContent = t.msg;
+    $("t-lbl-sw").textContent = t.sw;
+    $("t-saved").textContent = t.saved;
+    $("t-contrast").textContent = t.contrast;
+    $("t-export-title").textContent = t.exportTitle;
+    $("pv-badge").textContent = t.liveBadge;
+    $("pv-b-me").textContent = t.bMe;
+    $("pv-b-ai").textContent = t.bAi;
+    $("pv-ph").textContent = t.ph;
+    renderPresetButtons();
+    renderAll();
+  }
+
+  function syncInputsFromState() {
+    $("in-id").value = state.id;
+    $("in-label").value = state.label;
+    $("in-accent").value = state.accent;
+    $("val-accent").textContent = state.accent;
+    $("in-area").value = state.area;
+    $("in-size").value = state.size;
+    $("in-filename").value = state.filename;
+    $("in-blur").value = state.blur; $("val-blur").textContent = state.blur + "px";
+    $("in-imgop").value = state.imgOpacity; $("val-imgop").textContent = state.imgOpacity.toFixed(2);
+    $("in-bright").value = state.brightness; $("val-bright").textContent = state.brightness.toFixed(2);
+    $("in-posx").value = state.posX; $("val-posx").textContent = state.posX;
+    $("in-posy").value = state.posY; $("val-posy").textContent = state.posY;
+    $("in-ov-col").value = state.ovCol;
+    $("in-ov-a").value = state.ovAlpha; $("val-ov-a").textContent = state.ovAlpha.toFixed(2);
+    $("in-mobile-hide").checked = state.mobileHide;
+    $("in-sc0").value = state.sceneColors[0];
+    $("in-sc1").value = state.sceneColors[1];
+    $("in-sc2").value = state.sceneColors[2];
+    $("in-speed").value = state.speed; $("val-speed").textContent = state.speed.toFixed(2);
+    $("in-surfop").value = state.surfaceOpacity; $("val-surfop").textContent = state.surfaceOpacity.toFixed(2);
+    $("in-corners").value = state.corners;
+    $("in-depth").value = state.depth;
+    $("in-bubble").value = state.bubble;
+    $("in-run").value = state.run;
+    $("in-ptr").checked = state.pointer;
+    $("in-sel").checked = state.select;
+    $("in-msg").checked = state.message;
+    $("in-sw").checked = state.sw;
+    document.querySelectorAll("#seg-mode button").forEach((b) => b.classList.toggle("active", b.dataset.mode === state.mode));
+    $("panel-image").style.display = state.mode === "image" ? "flex" : "none";
+    $("panel-liquid").style.display = state.mode === "liquid" ? "flex" : "none";
+  }
+
+  function renderAll() {
+    const p = activePreset();
+    const obj = buildThemeObject();
+    const id = safeId(state.id);
+    const fn = safeFilename(state.filename);
+    const t = I18N[lang];
+
+    // Preview background layer
+    const bgImg = $("pv-bg-img");
+    const bgOv = $("pv-bg-ov");
+    if (state.mode === "liquid") {
+      const dur = Math.max(4, 16 - state.speed * 11).toFixed(1);
+      bgImg.style.backgroundImage = `radial-gradient(circle at 22% 28%, ${state.sceneColors[1]} 0%, transparent 55%), radial-gradient(circle at 80% 72%, ${state.sceneColors[2]} 0%, transparent 55%), linear-gradient(125deg, ${state.sceneColors[0]}, ${state.sceneColors[2]}, ${state.sceneColors[0]})`;
+      bgImg.style.backgroundSize = "180% 180%";
+      bgImg.style.animation = state.speed > 0.01 ? `liquidDrift ${dur}s ease-in-out infinite` : "none";
+      bgImg.style.opacity = "1";
+      bgImg.style.filter = "none";
+      bgOv.style.background = "transparent";
+    } else {
+      bgImg.style.animation = "none";
+      if (previewDataUrl) {
+        bgImg.style.backgroundImage = `url("${previewDataUrl}")`;
+      } else {
+        bgImg.style.backgroundImage = p.family === "dark"
+          ? `radial-gradient(ellipse at 35% 42%, rgba(56,224,206,0.65), transparent 55%), radial-gradient(ellipse at 72% 60%, rgba(130,92,245,0.45), transparent 58%), linear-gradient(180deg, #0b1020, #112433 65%, #0c1824)`
+          : `radial-gradient(ellipse at 52% 48%, rgba(255,212,188,0.65), transparent 55%), radial-gradient(ellipse at 20% 35%, rgba(130,218,218,0.45), transparent 55%), linear-gradient(180deg, #eef8f9, #d5ebee 68%, #e4f2f2)`;
+      }
+      bgImg.style.backgroundSize = state.size;
+      bgImg.style.backgroundPosition = `${state.posX}% ${state.posY}%`;
+      bgImg.style.opacity = String(state.imgOpacity);
+      bgImg.style.filter = `blur(${state.blur}px) brightness(${state.brightness})`;
+      bgOv.style.background = state.ovAlpha > 0 ? hexToRgba(state.ovCol, state.ovAlpha) : "transparent";
+    }
+
+    // Preview panels
+    const r = state.corners === "round" ? 14 : state.corners === "sharp" ? 2 : 9;
+    const br = state.bubble === "square" ? 4 : 13;
+    const frame = $("pv-frame");
+    frame.style.color = p.colors.fg;
+    frame.style.borderRadius = r + "px";
+    $("pv-rail").style.background = p.navBg;
+    $("pv-rd0").style.background = p.navOn;
+    $("pv-rd1").style.background = hexToRgba(p.colors.fg, 0.14);
+    $("pv-rd2").style.background = hexToRgba(p.colors.fg, 0.14);
+    $("pv-side").style.background = hexToRgba(p.colors.chrome, Math.max(0.2, state.surfaceOpacity * 0.85));
+    $("pv-s0").style.background = p.rowOn;
+    $("pv-s0").style.color = p.rowOnFg;
+    $("pv-hdr").style.background = hexToRgba(p.colors.bg, Math.max(0.2, state.surfaceOpacity * 0.82));
+    $("pv-body").style.background = hexToRgba(p.colors.bg, state.surfaceOpacity * 0.52);
+    $("pv-title").textContent = state.label || p.nameEn;
+
+    const bMe = $("pv-b-me");
+    const bAi = $("pv-b-ai");
+    bMe.style.background = hexToRgba(p.bubbleOwn, Math.max(0.32, state.surfaceOpacity));
+    bMe.style.borderRadius = br + "px";
+    bAi.style.background = hexToRgba(p.bubble, Math.max(0.32, state.surfaceOpacity));
+    bAi.style.borderRadius = br + "px";
+    const sh = state.depth === "raised" ? "0 6px 18px rgba(0,0,0,0.28)" : state.depth === "flat" ? "none" : "0 2px 8px rgba(0,0,0,0.14)";
+    bMe.style.boxShadow = sh;
+    bAi.style.boxShadow = sh;
+
+    const code = $("pv-code");
+    code.style.background = hexToRgba(p.termBg, Math.max(0.45, state.surfaceOpacity));
+    code.innerHTML = `<span style="color:${p.synKw}">const</span> <span style="color:${p.synFn}">theme</span> = <span style="color:${p.synSt}">"${esc(id)}"</span>; // surfaceOpacity: ${state.surfaceOpacity.toFixed(2)}`;
+
+    const inp = $("pv-input");
+    inp.style.background = hexToRgba(p.colors.chrome, Math.max(0.4, state.surfaceOpacity));
+    inp.style.borderColor = state.run === "none" ? "rgba(255,255,255,0.12)" : state.accent;
+    inp.style.boxShadow = state.run === "beam"
+      ? `0 0 14px ${hexToRgba(state.accent, 0.45)}`
+      : state.run === "ring"
+        ? `0 0 0 2px ${hexToRgba(state.accent, 0.28)}`
+        : "none";
+    const send = $("pv-send");
+    send.style.background = state.accent;
+    send.style.color = bestFg(state.accent);
+    $("pv-welcome").style.display = state.area === "welcome" ? "block" : "none";
+
+    // Contrast chips
+    const pairs = [
+      ["fg/bg", p.colors.fg, p.colors.bg, 4.5],
+      ["fg4/bg", p.fg4, p.colors.bg, 4.5],
+      ["fg5/bg", p.fg5, p.colors.bg, 3.0],
+      ["accent/bg", obj.tokens["--accent-text"], p.colors.bg, 4.5],
+      ["btn", obj.tokens["--accent-fg"], state.accent, 4.5],
+      ["term", p.colors.fg, p.termBg, 4.5]
+    ];
+    $("contrast-row").innerHTML = pairs.map(([lbl, fg, bg, min]) => {
+      const rVal = contrastRatio(fg, bg);
+      const ok = rVal >= min;
+      return `<span class="chip ${ok ? "ok" : "warn"}">${lbl} ${rVal.toFixed(2)}:1 ${ok ? "✓" : "!"}</span>`;
+    }).join("");
+
+    // JSON & steps
+    $("export-path").textContent = `~/.mirasim/themes/${id}.json`;
+    $("json-out").textContent = JSON.stringify(obj, null, 2);
+    const steps = state.mode === "image" ? t.stepsImg(id, fn) : t.stepsLiq(id);
+    $("steps-list").innerHTML = steps.map((s) => `<li>${s}</li>`).join("");
+  }
+
+  function handleFile(file) {
+    if (!file) return;
+    state.filename = safeFilename(file.name);
+    $("in-filename").value = state.filename;
+    const reader = new FileReader();
+    reader.onload = () => {
+      previewDataUrl = String(reader.result || "");
+      state.mode = "image";
+      syncInputsFromState();
+      renderAll();
+      toast(I18N[lang].loadedImg + file.name);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // Bind inputs
+  const bind = (id, fn) => $(id).addEventListener("input", (e) => { fn(e.target); renderAll(); });
+  bind("in-id", (el) => { state.id = el.value; });
+  bind("in-label", (el) => { state.label = el.value; });
+  bind("in-accent", (el) => { state.accent = el.value; $("val-accent").textContent = el.value; });
+  bind("in-area", (el) => { state.area = el.value; });
+  bind("in-size", (el) => { state.size = el.value; });
+  bind("in-filename", (el) => { state.filename = el.value; });
+  bind("in-blur", (el) => { state.blur = Number(el.value); $("val-blur").textContent = state.blur + "px"; });
+  bind("in-imgop", (el) => { state.imgOpacity = Number(el.value); $("val-imgop").textContent = state.imgOpacity.toFixed(2); });
+  bind("in-bright", (el) => { state.brightness = Number(el.value); $("val-bright").textContent = state.brightness.toFixed(2); });
+  bind("in-posx", (el) => { state.posX = Number(el.value); $("val-posx").textContent = state.posX; });
+  bind("in-posy", (el) => { state.posY = Number(el.value); $("val-posy").textContent = state.posY; });
+  bind("in-ov-col", (el) => { state.ovCol = el.value; });
+  bind("in-ov-a", (el) => { state.ovAlpha = Number(el.value); $("val-ov-a").textContent = state.ovAlpha.toFixed(2); });
+  bind("in-mobile-hide", (el) => { state.mobileHide = el.checked; });
+  bind("in-sc0", (el) => { state.sceneColors[0] = el.value; });
+  bind("in-sc1", (el) => { state.sceneColors[1] = el.value; });
+  bind("in-sc2", (el) => { state.sceneColors[2] = el.value; });
+  bind("in-speed", (el) => { state.speed = Number(el.value); $("val-speed").textContent = state.speed.toFixed(2); });
+  bind("in-surfop", (el) => { state.surfaceOpacity = Number(el.value); $("val-surfop").textContent = state.surfaceOpacity.toFixed(2); });
+  bind("in-corners", (el) => { state.corners = el.value; });
+  bind("in-depth", (el) => { state.depth = el.value; });
+  bind("in-bubble", (el) => { state.bubble = el.value; });
+  bind("in-run", (el) => { state.run = el.value; });
+  bind("in-ptr", (el) => { state.pointer = el.checked; });
+  bind("in-sel", (el) => { state.select = el.checked; });
+  bind("in-msg", (el) => { state.message = el.checked; });
+  bind("in-sw", (el) => { state.sw = el.checked; });
+
+  document.querySelectorAll("#seg-mode button").forEach((b) => {
+    b.onclick = () => {
+      state.mode = b.dataset.mode;
+      syncInputsFromState();
+      renderAll();
+    };
+  });
+
+  const drop = $("drop-zone");
+  const fileIn = $("in-file");
+  drop.onclick = () => fileIn.click();
+  fileIn.onchange = (e) => handleFile(e.target.files && e.target.files[0]);
+  drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("drag"); };
+  drop.ondragleave = () => drop.classList.remove("drag");
+  drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("drag"); handleFile(e.dataTransfer.files && e.dataTransfer.files[0]); };
+
+  $("btn-lang").onclick = () => { lang = lang === "zh" ? "en" : "zh"; applyLang(); };
+  $("btn-save").onclick = () => {
+    const snap = JSON.parse(JSON.stringify(state));
+    const idx = savedPresets.findIndex((x) => x.id === snap.id);
+    if (idx >= 0) savedPresets[idx] = snap; else savedPresets.unshift(snap);
+    savedPresets = savedPresets.slice(0, 12);
+    storageSet("presets", savedPresets);
+    renderSaved();
+    toast(I18N[lang].savedOk + (snap.label || snap.id));
+  };
+  $("btn-copy").onclick = async () => {
+    const text = $("json-out").textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (_) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    toast(I18N[lang].copied);
+  };
+  $("btn-download").onclick = () => {
+    const name = safeId(state.id) + ".json";
+    const blob = new Blob([$("json-out").textContent + "\n"], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 300);
+    toast(I18N[lang].downloaded + name);
+  };
+
+  syncInputsFromState();
+  applyLang();
+  storageGet("presets").then((v) => {
+    if (Array.isArray(v)) { savedPresets = v; renderSaved(); }
+  }).catch(() => {});
+})();
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 English | [Chinese](README.zh-CN.md)
 
-An appearance-only **animated wallpaper** theme and desktop pet pack for Mira pairing tranquil aurora & misty-valley scenery with translucent liquid-glass aesthetics. Version **1.3.4** keeps **all six animated themes** (two animated WebP scenic wallpaper themes + four GPU `liquid` shader themes) alongside **Lumi**, an original **aurora spirit fox** desktop pet crafted to match the starry lake and morning mist environment.
+An appearance-only **animated wallpaper** theme and desktop pet pack for Mira pairing tranquil aurora & misty-valley scenery with translucent liquid-glass aesthetics. Version **1.4.0** keeps **all six animated themes** (two animated WebP scenic wallpaper themes + four GPU `liquid` shader themes), **Lumi** the aurora spirit fox desktop pet, and adds a pure-sandbox **Wallpaper Studio** app for previewing custom local images and exporting Mira v6 theme JSONs.
 
 ![Preview of the Glass Mist live wallpapers and Lumi](pro.mira/cover.png)
 
@@ -26,6 +26,14 @@ Every theme covers surfaces, sidebar, header, chat bubbles, buttons, status dots
 - Both follow Mira's v6 animated-image guidelines: **`960 x 540` at ~`12 fps`** (36-frame seamless infinite loop), matching `1600 x 900` **`still`** fallback for reduced motion/hidden windows/non-GPU, and **`mobile.source`** override so phones automatically stay on static frames.
 - Paired with subtle `64 x 64` frosted dot textures (`conversation`), translucent **Lumi** corner watermarks (`welcome`, hidden on phones), `pointer: "light"`, `select: "liquid"`, `message: "rise"`, and `switch: "reveal"`.
 
+### Wallpaper Studio (new in v1.4.0)
+
+Open **Wallpaper Studio** from the Mira sidebar/plugin page (`contributes.apps`, `desktop` and `web`) to build your own custom wallpaper theme without touching code:
+- **Local image preview only**: drag or pick any PNG, JPEG, WebP, or animated WebP — rendered client-side via `FileReader`, never uploaded and never sent over the network.
+- **Full Mira v6 controls**: switch between custom image mode and GPU `liquid` mode (3 colors + speed), tune `surfaceOpacity`, `blur`, `opacity`, `brightness`, position `(X, Y)`, overlay tint, corners/depth/bubble style, and native motion toggles (`beam`/`ring`, `pointer: light`, `select: liquid`, `message: rise`, `switch: reveal`).
+- **Live WCAG contrast check & presets**: saves up to 12 presets locally via `space.storage`.
+- **One-click JSON export**: copy or download `<id>.json`, then drop it into `~/.mirasim/themes/` (and place your original image into `~/.mirasim/themes/assets/`). No disk write or high-risk permissions required.
+
 ### Desktop pet: Lumi (new in v1.3.x)
 
 An original aurora spirit fox with a snow-cream body, emerald-cyan/violet tipped ears and curled tail, a glowing forehead star mark, and warm sunrise-peach cheeks — tuned to read crisply against both dark starry aurora skies and bright misty mornings.
@@ -36,14 +44,14 @@ An original aurora spirit fox with a snow-cream body, emerald-cyan/violet tipped
 
 ## Install
 
-1. Open Mira **Settings -> Plugins**, search for **Glass Mist Live**, and install or update to **1.3.4** (or add the folder locally via **Add manually -> Add from local folder**).
+1. Open Mira **Settings -> Plugins**, search for **Glass Mist Live**, and install or update to **1.4.0** (or add the folder locally via **Add manually -> Add from local folder**).
 2. Open **Settings -> Appearance** to choose a GPU `liquid` theme or one of the two animated WebP photo themes (**Mist Ripple** / **Aurora Drift**).
 3. Toggle **Theme motion** in Appearance settings anytime to switch live wallpapers back to their static frames.
 4. Enable **Lumi** in your desktop pet picker.
 
 ## Scope and photo credits
 
-- Pure appearance data (`themes`, `pets`, and static/animated images) with **zero permissions**, no scripts, no network access, and no token overhead.
+- Zero permissions (`permissions: []`), no local services, no network access, and no token overhead. The **Wallpaper Studio** runs entirely inside Mira's sandbox (`srcdoc` iframe) and only stores saved presets via `space.storage`.
 - Base photographs used in the two live-wallpaper themes are sourced from Unsplash under the [Unsplash License](https://unsplash.com/license):
   - Misty mountain valley (`still-ripple-live.webp` / `wall-ripple-live.webp`): photo `1506744038136-46273834b3fb` by **Bailey Zindel** on Unsplash.
   - Starry aurora lake (`still-aurora-live.webp` / `wall-aurora-live.webp`): `images.unsplash.com/photo-1513786704796-b35842f0dca6` (Unsplash License).

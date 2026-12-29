@@ -2,7 +2,7 @@
 
 [English](README.md) | 中文
 
-主打**动态壁纸**的 Mira 纯外观插件包：**1.3.4** 版本完整保留全部 **6 套**动态主题（2 套实拍无缝循环动态 WebP 壁纸主题 + 4 套轻量 GPU `liquid` 液态光效主题），并附带与极光星湖/晨雾山谷呼应的原创 **极光灵狐桌宠「岚狐（Lumi）」**。
+主打**动态壁纸**的 Mira 纯外观与调图插件包：**1.4.0** 版本完整保留全部 **6 套**动态主题（2 套实拍无缝循环动态 WebP 壁纸 + 4 套 GPU `liquid` 液态光效主题）、原创 **极光灵狐桌宠「岚狐（Lumi）」**，并新增零权限纯沙箱 **「壁纸工坊」** 页面，支持拖入自定义本地图片实时预览并一键导出 Mira v6 主题 JSON。
 
 ![琉光实拍动态壁纸与岚狐桌宠预览](pro.mira/cover.png)
 
@@ -26,6 +26,14 @@
 - 严格遵循 Mira v6 规范：**`960 × 540`、`12 fps`、36 帧无缝循环**；配备 `1600 × 900` 静态 WebP 兜底图（`still`），并通过 `mobile.source` 让手机端自动回退为静态底图省电。
 - 搭配 `64 × 64` 无缝微霜点阵（`conversation`）、新建对话右下角半透明 **岚狐** 水印（`welcome`，手机端自动隐藏），以及 `pointer: "light"`、`select: "liquid"`、`message: "rise"`、`switch: "reveal"` 动效。
 
+### 壁纸工坊（v1.4.0 新增）
+
+在 Mira 中打开 **壁纸工坊**（`contributes.apps`，支持 `desktop` 与 `web`），不用手写 JSON 就能制作自己的壁纸主题：
+- **纯本地预览**：拖入或选择 PNG / JPEG / WebP / 动态 WebP 图片，仅通过浏览器 `FileReader` 预览，**不上传、不联网**。
+- **全量 Mira v6 参数**：支持「自定义图片 / GPU 液态」双模式切换，实时调节 `surfaceOpacity`、模糊 `blur`、亮度、透明度、定位 `X/Y`、叠色遮罩、圆角/层次/气泡风格，以及 `beam`/`ring`、`pointer: light`、`select: liquid`、`message: rise`、`switch: reveal` 动效。
+- **实时 WCAG 对比度自检 & 预设存储**：通过 `space.storage` 在本地保存最多 12 套预设。
+- **一键导出 / 复制 JSON**：导出 `<id>.json` 后放入 `~/.mirasim/themes/`，并把原图放进 `~/.mirasim/themes/assets/` 即可在 Mira 中热重载生效（纯沙箱无权代写磁盘，零高风险权限）。
+
 ### 桌面宠物：岚狐（Lumi，v1.3.x 全新重绘）
 
 雪白珍珠色圆滚身体、青绿至靛蓝极光渐变耳尖与蓬松卷尾、额头微光星印与暖桃色颊红——与极光星湖的冷青暖金地平线、晨雾山谷的青白霞光自然融为一体，且深浅背景都清晰可爱。
@@ -36,14 +44,14 @@
 
 ## 安装与使用
 
-1. 打开 Mira 的 **设置 → 插件**，搜索 **Glass Mist Live / 琉光动影** 并安装或更新到 **1.3.4**（也可通过 **手动添加 → 从本地目录添加** 试用）。
+1. 打开 Mira 的 **设置 → 插件**，搜索 **Glass Mist Live / 琉光动影** 并安装或更新到 **1.4.0**（也可通过 **手动添加 → 从本地目录添加** 试用）。
 2. 在 **设置 → 外观与语言** 中选择 GPU 液态光效主题，或直接选用 **Glass Mist · Mist Ripple**（浅色动态晨雾山谷）/ **Glass Mist · Aurora Drift**（深色动态极光星湖）。
 3. 如需切换回静态背景，可在外观设置中关闭「主题动效」。
 4. 在桌宠选择中启用 **岚狐**。
 
 ## 权限与素材来源
 
-- 纯外观数据（`themes`、`pets` 与静态/动态图片资源），**零权限**、不执行脚本、不联网、不增加任何模型 token 开销。
+- 零权限（`permissions: []`）、无本机服务、不联网、不增加任何模型 token 开销。**壁纸工坊** 完全运行在 Mira 沙箱中，仅使用 `space.storage` 保存你的调色预设。
 - 两套动态壁纸的底图摄影作品来自 Unsplash（[Unsplash License](https://unsplash.com/license)）：
   - 晨雾山谷（`still-ripple-live.webp` / `wall-ripple-live.webp`）：**Bailey Zindel**（`photo-1506744038136-46273834b3fb`）。
   - 极光星湖（`still-aurora-live.webp` / `wall-aurora-live.webp`）：`images.unsplash.com/photo-1513786704796-b35842f0dca6`（Unsplash License）。
